@@ -557,42 +557,6 @@
       </div>
     </div>
 
-    <div class="callout rv">
-      <div class="timer" aria-hidden="true"><svg viewBox="0 0 96 96"><circle class="tr" cx="48" cy="48" r="44"/><circle class="tp" id="tp" cx="48" cy="48" r="44"/></svg><b id="tmr">00:00</b></div>
-      <p>Está nesta página há <b class="t" id="tmr2">0 segundos</b>. <span>Se fosse um lead à espera de resposta, a esta hora já podia estar a pedir orçamento à concorrência.</span>
-      <span class="small-line">O custo que vê é o custo por lead. O que não vê é a receita que ficou por fechar.</span></p>
-    </div>
-
-    <div class="cta-row rv">
-      <a href="#formulario" class="btn">Quero perceber onde estou a perder leads <span class="arrow">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 3. RESULTADOS / TESTEMUNHOS -->
-<section id="resultados">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow"><span class="n">02 /</span> Resultados</div>
-      <h2>Os primeiros casos estão a ser escritos <span class="g">agora.</span></h2>
-      <p class="body">Preferimos mostrar resultados reais a inventar números. Os testemunhos dos clientes atuais entram aqui assim que os sistemas completarem o primeiro ciclo de medição.</p>
-    </div>
-
-    <div class="testi-grid">
-      <div class="testi rv">
-        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:70%"></i></div></div>
-        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Climatização · Algarve</small></div></div>
-      </div>
-      <div class="testi rv">
-        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:55%"></i></div></div>
-        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Home staging</small></div></div>
-      </div>
-      <div class="testi rv">
-        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:80%"></i></div></div>
-        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Construção e remodelação</small></div></div>
-      </div>
-    </div>
-
     <div class="measure rv">
       <div><strong>Tempo de resposta</strong><p>Quanto tempo passa entre o pedido e o primeiro contacto.</p></div>
       <div><strong>Taxa de qualificação</strong><p>Que parte dos leads tem fit real com o seu serviço.</p></div>
@@ -993,17 +957,6 @@
     }
   })();
 
-  // Cronómetro
-  (function () {
-    const a = document.getElementById('tmr'), b = document.getElementById('tmr2'), tp = document.getElementById('tp'), t0 = Date.now();
-    function tick() {
-      const s = Math.floor((Date.now() - t0) / 1000), m = Math.floor(s / 60);
-      a.textContent = String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-      b.textContent = m ? m + ' min ' + (s % 60) + ' s' : s + (s === 1 ? ' segundo' : ' segundos');
-      tp.style.strokeDashoffset = 276.5 * (1 - (s % 60) / 60);
-    }
-    tick(); setInterval(tick, 1000);
-  })();
 
   // Simulação do funil
   (function () {
