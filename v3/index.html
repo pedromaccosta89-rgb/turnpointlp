@@ -325,6 +325,12 @@
     .foot img { height: 30px; width: auto; }
     .foot a { text-decoration: none; }
     .foot a:hover { color: var(--green); }
+    .foot-r { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .foot-c { flex-basis: 100%; }
+    .social { display: flex; gap: 10px; }
+    .social a { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--ink); transition: background .2s, color .2s, border-color .2s; }
+    .social a:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .consent a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
 
     /* Sticky mobile */
     .sticky { display: none; }
@@ -782,6 +788,7 @@
           <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
           <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
           <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
+          <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> <span>Li e aceito a <a href="privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
         </div>
         <button type="button" class="btn btn-green" id="nextBtn">Continuar <span class="arrow">→</span></button>
       </div>
@@ -829,7 +836,6 @@
               <option>Ninguém em específico</option>
             </select>
           </div>
-          <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> Aceito que a TurnPoint use estes dados para me contactar sobre este pedido.</label></div>
         </div>
         <button type="submit" class="btn btn-green">Quero o meu diagnóstico gratuito <span class="arrow">→</span></button>
         <button type="button" class="fback" id="backBtn">← Voltar</button>
@@ -847,7 +853,15 @@
       <a id="f-email" href="#"></a>
       <a id="f-phone" href="#"></a>
     </div>
-    <div>© <span id="yr"></span> TurnPoint · Lagos, Algarve</div>
+    <div class="foot-r">
+      <a href="privacidade/">Política de Privacidade</a>
+      <span class="social">
+        <a href="#" id="s-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" id="s-fb" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
+        <a href="#" id="s-in" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5.2 9.3h3.1V19H5.2V9.3zM6.7 4.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.3 9.3h3v1.3c.4-.8 1.4-1.6 3-1.6 3.1 0 3.7 2 3.7 4.7V19h-3.1v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3.1V9.3z"/></svg></a>
+      </span>
+    </div>
+    <div class="foot-c">© <span id="yr"></span> TurnPoint · Lagos, Algarve</div>
   </div>
   <div class="wrap giant"><img src="assets/logo-cor-grafite.svg" alt="" aria-hidden="true"></div>
 </footer>
@@ -857,6 +871,8 @@
 <script>
   // Webhook do Make (colar aqui o URL). Se ficar vazio, o formulário só redireciona.
   const WEBHOOK_URL = '';
+  // Perfis das redes sociais (colar os URLs). Se ficarem vazios, os ícones apontam para #.
+  const SOCIAL = { instagram: '', facebook: '', linkedin: '' };
 
   // Contactos obfuscados
   (function () {
@@ -868,6 +884,7 @@
     p.textContent = '+351 ' + phone.slice(0,3) + ' ' + phone.slice(3,6) + ' ' + phone.slice(6); p.href = 'tel:+351' + phone;
     document.getElementById('wa-link').href = 'https://wa.me/351' + phone;
     document.getElementById('yr').textContent = new Date().getFullYear();
+    [['s-ig','instagram'],['s-fb','facebook'],['s-in','linkedin']].forEach(function (x) { const a = document.getElementById(x[0]); if (SOCIAL[x[1]]) { a.href = SOCIAL[x[1]]; a.target = '_blank'; a.rel = 'noopener'; } });
   })();
 
   // Header e CTA fixo em mobile
