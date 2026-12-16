@@ -106,9 +106,9 @@
 
     /* Hero */
     .hero { padding: 150px 0 110px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
-    .hero h1 { margin-bottom: 28px; font-size: clamp(40px, 5vw, 66px); }
-    .hero .sub { max-width: 30ch; margin-bottom: 16px; }
+    .hero-grid { display: block; }
+    .hero h1 { margin-bottom: 28px; font-size: clamp(34px, 6.4vw, 92px); max-width: 18ch; }
+    .hero .sub { max-width: 52ch; margin-bottom: 16px; }
     .hero .body { max-width: 46ch; }
     .hero-visual { position: relative; height: 560px; }
     .circle {
@@ -506,28 +506,6 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="circle"></div>
-        <div class="ping" id="ping">Novo pedido respondido em 1m 40s</div>
-        <svg class="spin hero-spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp1" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="100" fill="#1F2B26"/><g class="spin-rot"><text font-size="14.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cp1" textLength="448" lengthAdjust="spacing">TURNPOINT · MARKETING · AUTOMAÇÃO · </textPath></text></g><g transform="translate(98 100) scale(.1)" fill="#8FD3B0"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></g></svg>
-
-        <div id="feed"></div>
-        <div class="lead-card p0" data-static>
-          <div class="lc-top"><div><div class="lc-name">Pedido #1042</div><div class="lc-meta">Formulário · Faro</div></div><span class="score">87</span></div>
-          <div class="bar"><i style="width:87%"></i></div>
-          <div class="tags"><span>Pronto a avançar</span><span>Decisor</span></div>
-        </div>
-        <div class="lead-card p1" data-static>
-          <div class="lc-top"><div><div class="lc-name">Pedido #1043</div><div class="lc-meta">WhatsApp · Lagos</div></div><span class="score">74</span></div>
-          <div class="bar"><i style="width:74%"></i></div>
-          <div class="tags"><span>Urgente</span><span>Na zona</span><span>Prioridade 1</span></div>
-        </div>
-        <div class="lead-card p2" data-static>
-          <div class="lc-top"><div><div class="lc-name">Pedido #1044</div><div class="lc-meta">Meta Ads · Lisboa</div></div><span class="score low">21</span></div>
-          <div class="bar low"><i style="width:21%"></i></div>
-          <div class="tags"><span>Fora da zona</span><span>Só a pesquisar</span></div>
-        </div>
-      </div>
     </div>
 
     <div class="sectors">
@@ -945,54 +923,6 @@
     fin.style.setProperty('--s', (.45 + t * .75).toFixed(3));
   }
   addEventListener('scroll', onScroll2, { passive: true }); onScroll2();
-
-  // Feed de leads no hero
-  (function () {
-    const vis = document.querySelector('.hero-visual'), ping = document.getElementById('ping');
-    const pool = [
-      ['Formulário · Faro', 91, ['Pronto a avançar', 'Decisor']],
-      ['WhatsApp · Portimão', 18, ['Só a pesquisar']],
-      ['Google Ads · Loulé', 82, ['Urgente', 'Na zona']],
-      ['Meta Ads · Lisboa', 24, ['Fora da zona']],
-      ['Telefone · Lagos', 76, ['Prioridade 1', 'Pediu contacto']],
-      ['Email · Albufeira', 69, ['Pediu visita']],
-      ['Formulário · Tavira', 12, ['Sem interesse real']],
-      ['WhatsApp · Silves', 88, ['Decisor', 'Prazo curto']],
-    ];
-    let k = 0, id = 1045;
-    const cards = [...vis.querySelectorAll('.lead-card')];
-    cards.forEach(c => { const low = !!c.querySelector('.score.low'); if (low) c.dataset.bad = 1; c.insertAdjacentHTML('beforeend', low ? '<span class="stamp">Filtrado</span>' : '<span class="stamp ok">Ligar já</span>'); });
-    function make() {
-      const [meta, sc, tags] = pool[k++ % pool.length], low = sc < 40;
-      const c = document.createElement('div'); c.className = 'lead-card enter';
-      if (low) c.dataset.bad = 1;
-      c.innerHTML = '<div class="lc-top"><div><div class="lc-name">Pedido #' + (id++) + '</div><div class="lc-meta">' + meta + '</div></div><span class="score' + (low ? ' low' : '') + '">0</span></div><div class="bar' + (low ? ' low' : '') + '"><i style="width:0%"></i></div><div class="tags">' + tags.map(t => '<span>' + t + '</span>').join('') + '</div><span class="stamp' + (low ? '' : ' ok') + '">' + (low ? 'Filtrado' : 'Ligar já') + '</span>';
-      c.dataset.score = sc; return c;
-    }
-    function count(el, to) {
-      const t0 = performance.now();
-      (function f(t) { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
-    }
-    function step() {
-      const cur = [...vis.querySelectorAll('.lead-card:not(.out)')];
-      const p2 = cur.find(c => c.classList.contains('p2')), p1 = cur.find(c => c.classList.contains('p1')), p0 = cur.find(c => c.classList.contains('p0'));
-      if (p2) { p2.classList.remove('p2'); p2.classList.add('out'); if (p2.dataset.bad) p2.classList.add('bad'); setTimeout(() => p2.remove(), 1000); }
-      if (p1) { p1.classList.replace('p1', 'p2'); }
-      if (p0) { p0.classList.replace('p0', 'p1'); setTimeout(() => p0.classList.add('stamped'), 650); }
-      const n = make(); vis.appendChild(n); n.getBoundingClientRect();
-      n.classList.replace('enter', 'p0');
-      setTimeout(() => { count(n.querySelector('.score'), +n.dataset.score); n.querySelector('.bar i').style.width = n.dataset.score + '%'; }, 450);
-      if (!n.dataset.bad) setTimeout(() => { const s = 25 + Math.floor(Math.random() * 80); ping.textContent = 'Pedido #' + (id - 1) + ' respondido em ' + (s >= 60 ? '1m ' + (s - 60) + 's' : s + 's'); ping.classList.remove('flash'); void ping.offsetWidth; ping.classList.add('flash'); }, 1300);
-    }
-    if (!reduce) {
-      let timer = null;
-      new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !timer) { timer = setInterval(step, 3200); }
-        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-      })).observe(vis);
-    }
-  })();
-
 
   // Botões magnéticos
   if (fine && !reduce) document.querySelectorAll('.btn').forEach(b => {
