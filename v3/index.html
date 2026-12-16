@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurnPoint | Marketing e automação para empresas de serviços</title>
+  <meta name="description" content="Anúncios, páginas e automações que trazem pedidos de orçamento e filtram cada contacto. Só fala com quem quer mesmo avançar.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight'; font-style: normal; font-weight: 400 800; font-display: swap;
+      src: url(assets/fonts/inter-tight-latin.woff2) format('woff2');
+    }
+    :root {
+      --green: #1C7C54;
+      --green-dark: #145C3E;
+      --green-tint: #E8F2ED;
+      --coral: #E0414B;
+      --ink: #1F2B26;
+      --ink-2: #4A5550;
+      --muted: #7A847F;
+      --line: #E2E0D8;
+      --paper: #FBFAF6;
+      --paper-2: #F1EFE8;
+      --sage: #DCEAE1;
+      --deep: #2A2D2C;
+      --on-deep: #F4F3EE;
+      --on-deep-2: rgba(244,243,238,.72);
+      --mint: #8FD3B0;
+      --radius: 18px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* Grão: textura em imagem, sem camada por cima da página */
+    body, .alt, .final { background-image: url(assets/grain.png); background-size: 160px 160px; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    section { padding: 112px 0; position: relative; }
+    .alt { background-color: var(--paper-2); }
+
+    /* Tipografia */
+    h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 800; }
+    h1 { font-size: clamp(44px, 7vw, 88px); }
+    h2 { font-size: clamp(34px, 4.8vw, 60px); }
+    h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 700; }
+    .g { color: var(--green); }
+    .c { color: var(--coral); }
+    .sub { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+    .body { color: var(--ink-2); max-width: 60ch; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 22px;
+    }
+    .head { max-width: 780px; margin-bottom: 56px; }
+    .head .body { margin-top: 20px; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 16px; padding: 18px 28px; border-radius: 100px;
+      border: 2px solid var(--ink); cursor: pointer; font-family: inherit;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .btn:hover { background: var(--green); border-color: var(--green); transform: translateY(-2px); }
+    .btn .arrow { transition: transform .2s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-green { background: var(--green); border-color: var(--green); }
+    .btn-green:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); border-color: #fff; }
+    .btn-white:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 48px; }
+    .cta-note { font-size: 14px; color: var(--muted); }
+
+    /* Nav */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      background: rgba(251,250,246,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    header.scrolled { border-color: var(--line); }
+    @media (max-width: 760px) { header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(251,250,246,0.97); } }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .nav img { height: 34px; width: auto; }
+    .nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+    .nav ul a:hover { color: var(--green); }
+    .nav ul a.btn, .nav ul a.btn:hover { color: #fff; }
+    .nav .btn { padding: 12px 20px; font-size: 14px; }
+    @media (max-width: 900px) { .nav ul li:not(:last-child) { display: none; } }
+
+    /* Hero */
+    .hero { padding: 150px 0 110px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .hero h1 { margin-bottom: 28px; font-size: clamp(42px, 5.6vw, 76px); }
+    .hero .sub { max-width: 30ch; margin-bottom: 16px; }
+    .hero .body { max-width: 46ch; }
+    .hero-visual { position: relative; height: 560px; }
+    .circle {
+      position: absolute; width: 470px; height: 470px; border-radius: 50%;
+      background: var(--green); right: -20px; bottom: 0;
+    }
+    .lead-card {
+      position: absolute; background: #fff; border-radius: 16px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.06);
+      padding: 20px 22px; width: 300px;
+    }
+    .lc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .lc-name { font-weight: 700; font-size: 15px; }
+    .lc-meta { font-size: 12.5px; color: var(--muted); }
+    .score {
+      font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 100px;
+      background: var(--green-tint); color: var(--green);
+    }
+    .score.low { background: #FCE9EA; color: var(--coral); }
+    .bar { height: 6px; background: var(--paper-2); border-radius: 6px; overflow: hidden; margin: 10px 0 12px; }
+    .bar i { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+    .bar.low i { background: var(--coral); }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tags span { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: var(--paper-2); color: var(--ink-2); }
+    .ping {
+      position: absolute; right: 0; top: 0; z-index: 3;
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 100px; display: flex; align-items: center; gap: 8px;
+    }
+    .ping::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #5BD69A; }
+    .sectors { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--muted); }
+    .sectors strong { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { height: 480px; max-width: 460px; margin: 20px auto 0; width: 100%; }
+      .circle { width: 380px; height: 380px; right: 0; }
+      .lead-card { width: 260px; }
+      .ping { top: 0; right: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-visual { height: 470px; }
+      .circle { width: 320px; height: 320px; right: -10px; bottom: 10px; }
+      .lead-card { width: 236px; padding: 16px 18px; }
+    }
+
+    /* Dor */
+    .pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .pain {
+      padding: 40px 40px 40px 0; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 56px 1fr; gap: 8px 18px;
+    }
+    .pain:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line); }
+    .pain-num { font-size: 15px; font-weight: 800; color: var(--coral); padding-top: 3px; }
+    .pain p { grid-column: 2; color: var(--ink-2); font-size: 16px; }
+    .callout {
+      margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+      background: var(--sage); color: var(--ink); border-radius: var(--radius); padding: 40px 44px;
+    }
+    .callout .dot { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); }
+    .callout p { font-size: clamp(20px, 2.3vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .callout p span { color: var(--ink-2); font-weight: 500; }
+    @media (max-width: 760px) {
+      .pain-grid { grid-template-columns: 1fr; }
+      .pain, .pain:nth-child(even) { padding: 32px 0; border-left: 0; grid-template-columns: 32px 1fr; gap: 8px 12px; }
+      .callout { grid-template-columns: 1fr; padding: 32px; }
+    }
+
+    /* Testemunhos */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi {
+      background: var(--paper); border: 1.5px dashed #CFCFCB; border-radius: var(--radius);
+      padding: 32px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .testi .q { font-size: 56px; line-height: .6; color: var(--green); font-weight: 800; }
+    .skel { display: grid; gap: 10px; margin: 24px 0; }
+    .skel i { height: 10px; border-radius: 6px; background: var(--paper-2); display: block; }
+    .soon { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 6px 12px; border-radius: 100px; }
+    .testi-who { display: flex; align-items: center; gap: 12px; }
+    .testi-who .av { width: 40px; height: 40px; border-radius: 50%; background: var(--paper-2); }
+    .testi-who small { color: var(--muted); font-size: 13px; display: block; line-height: 1.3; }
+    .measure { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .measure div { border-top: 3px solid var(--green); padding-top: 18px; }
+    .measure strong { display: block; font-size: 18px; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .measure p { font-size: 15px; color: var(--ink-2); }
+    @media (max-width: 900px) { .testi-grid, .measure { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .testi-grid, .measure { grid-template-columns: 1fr; } }
+
+    /* Sistema */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: s; }
+    .steps .step { padding: 28px 22px 30px; }
+    .steps .step-n { width: 48px; height: 48px; font-size: 18px; margin-bottom: 22px; }
+    .steps .step:not(:last-child)::after { top: 51px; right: -17px; width: 18px; }
+    .step {
+      background: #fff; border-radius: var(--radius); padding: 32px 28px 36px; position: relative;
+      border: 1px solid var(--line); transition: transform .25s, border-color .25s;
+    }
+    .step:hover { transform: translateY(-4px); border-color: var(--green); }
+    .step-n {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 28px;
+    }
+    .step h3 { margin-bottom: 12px; }
+    .step p { font-size: 15.5px; color: var(--ink-2); }
+    .step .out { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--green); }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute; top: 59px; right: -21px; width: 22px; height: 2px; background: var(--green);
+    }
+    @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, 1fr); } .steps .step::after { display: none !important; } }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+
+    /* Papéis */
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .role { border-radius: var(--radius); padding: 44px; }
+    .role.tp { background: var(--green); color: #fff; }
+    .role.cl { background: var(--paper-2); }
+    .role-tag { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 10px; }
+    .role h3 { font-size: 30px; margin-bottom: 28px; }
+    .role ul { list-style: none; display: grid; gap: 16px; }
+    .role li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 16px; line-height: 1.5; }
+    .role li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; margin-top: 8px; background: currentColor; }
+    .role.cl li::before { background: var(--ink); }
+    .role.tp li { color: rgba(255,255,255,.92); }
+    .roles-note { margin-top: 28px; font-size: 16px; color: var(--ink-2); max-width: 70ch; }
+    .roles-note strong { color: var(--ink); }
+    @media (max-width: 800px) { .roles { grid-template-columns: 1fr; } .role { padding: 32px; } }
+
+    /* Sobre */
+    .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: center; }
+    .about-visual { position: relative; aspect-ratio: 1; max-width: 440px; }
+    .about-visual .big { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .about-visual .small { position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); right: -4%; bottom: 2%; }
+    .about .body + .body { margin-top: 16px; }
+    .services { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .services div { padding: 18px 0; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+    .services div:nth-child(odd) { padding-right: 16px; }
+    .services span { color: var(--green); font-size: 13px; font-weight: 800; }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 48px; } .about-visual { max-width: 300px; } }
+    @media (max-width: 520px) { .services { grid-template-columns: 1fr; } }
+
+    /* Porquê */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; }
+    .why .ico { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; margin-bottom: 22px; }
+    .why .ico svg { width: 22px; height: 22px; }
+    .why h3 { margin-bottom: 10px; }
+    .why p { color: var(--ink-2); font-size: 16px; }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* CTA final */
+    .final { background-color: var(--sage); color: var(--ink); overflow: hidden; padding: 128px 0; }
+    .final .circle-bg { position: absolute; width: 620px; height: 620px; border-radius: 50%; background: var(--green); right: -180px; top: 50%; transform: translateY(-50%); }
+    .final .wrap { position: relative; z-index: 1; }
+    .final h2 { max-width: 14ch; }
+    .final .sub { color: var(--ink-2); max-width: 34ch; margin-top: 24px; }
+    @media (max-width: 760px) { .final .circle-bg { width: 380px; height: 380px; right: -200px; top: auto; bottom: -160px; transform: none; } }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; padding: 26px 0; display: flex; justify-content: space-between; gap: 24px;
+      font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .pm { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; transition: background .2s; }
+    summary .pm::before, summary .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--ink); transform: translate(-50%,-50%); transition: transform .2s; }
+    summary .pm::after { transform: translate(-50%,-50%) rotate(90deg); }
+    details[open] summary .pm { background: var(--green); border-color: var(--green); }
+    details[open] summary .pm::before, details[open] summary .pm::after { background: #fff; }
+    details[open] summary .pm::after { transform: translate(-50%,-50%) rotate(0); }
+    details p { padding: 0 56px 28px 0; color: var(--ink-2); }
+    @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* Formulário */
+    .form-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+    .gets { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
+    .gets li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .gets b { width: 40px; height: 40px; border-radius: 50%; background: var(--green-tint); color: var(--green); display: grid; place-items: center; font-size: 14px; }
+    .contact-line { margin-top: 36px; font-size: 15px; color: var(--muted); }
+    .contact-line a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--green); }
+    form { background: #fff; border-radius: 22px; padding: 40px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.15); }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    input, select, textarea {
+      width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+      padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper-2);
+      outline: none; transition: border-color .2s, background .2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; }
+    textarea { resize: vertical; min-height: 96px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); font-weight: 400; }
+    .consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--green); }
+    form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .form-msg { margin-top: 14px; font-size: 14px; color: var(--coral); display: none; }
+    @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } }
+    @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } form { padding: 28px 22px; } }
+
+    /* Footer */
+    footer { padding: 56px 0; border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; color: var(--muted); }
+    .foot img { height: 30px; width: auto; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--green); }
+
+    /* Sticky mobile */
+    .sticky { display: none; }
+    @media (max-width: 760px) {
+      section { padding: 80px 0; }
+      .hero { padding: 120px 0 80px; }
+      .sticky {
+        display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+        transform: translateY(140%); transition: transform .3s;
+      }
+      .sticky.show { transform: none; }
+      .sticky .btn { width: 100%; justify-content: center; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+    }
+
+
+    /* ===== Camada "humpf" ===== */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--green); z-index: 70; }
+
+    /* Título palavra a palavra */
+    .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+    .wd > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d) * 70ms + 150ms); }
+    .ready .wd > span { transform: none; }
+    .hero .sub, .hero .cta-row, .hero .eyebrow { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+    .ready .hero .eyebrow { opacity: 1; transform: none; transition-delay: .05s; }
+    .ready .hero .sub { opacity: 1; transform: none; transition-delay: .75s; }
+    .ready .hero .cta-row { opacity: 1; transform: none; transition-delay: .9s; }
+    .hero h1 .g { position: relative; display: inline-block; }
+    .hero h1 .g::after { content: ''; position: absolute; left: 0; right: .2em; bottom: .02em; height: .09em; background: var(--green); border-radius: 4px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s cubic-bezier(.2,.8,.2,1) 1.1s; }
+    .ready .hero h1 .g::after { transform: scaleX(1); }
+
+    /* Feed de leads */
+    .circle { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); transform: scale(.6); }
+    .ready .circle { transform: scale(1); }
+    .lead-card { transition: top .9s cubic-bezier(.2,.8,.2,1), left .9s cubic-bezier(.2,.8,.2,1), right .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), opacity .7s ease; }
+    .lead-card.enter { top: -40px; left: 60px; opacity: 0; transform: rotate(-8deg) scale(.92); }
+    .lead-card.p0 { top: 40px; left: 10px; transform: rotate(-3deg); z-index: 3; }
+    .lead-card.p1 { top: 230px; left: 140px; transform: rotate(2deg); z-index: 2; }
+    .lead-card.p2 { top: 410px; left: 40px; transform: rotate(-1.5deg); z-index: 1; }
+    .lead-card.out { top: 540px; left: 60px; opacity: 0; transform: rotate(4deg) scale(.9); }
+    .lead-card.out.bad { left: -160px; top: 300px; transform: rotate(-14deg) scale(.9); }
+    .lead-card .bar i { transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+    .stamp { position: absolute; right: 14px; bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); border: 2px solid var(--coral); border-radius: 6px; padding: 3px 8px; transform: rotate(-8deg) scale(1.6); opacity: 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .2s; background: rgba(255,255,255,.9); }
+    .lead-card.stamped .stamp { opacity: 1; transform: rotate(-8deg) scale(1); }
+    .lead-card.stamped[data-bad] .lc-name, .lead-card.stamped[data-bad] .tags, .lead-card.stamped[data-bad] .lc-meta { opacity: .4; }
+    .stamp.ok { color: var(--green); border-color: var(--green); }
+    .ping { transition: transform .3s; }
+    .ping.flash { animation: pingflash .6s ease; }
+    @keyframes pingflash { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .ping::before { animation: blink 1.6s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .spin { position: absolute; width: 132px; height: 132px; z-index: 4; filter: drop-shadow(0 14px 24px rgba(0,0,0,.18)); }
+    .spin-rot { transform-origin: 100px 100px; animation: rot 18s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .hero .spin { left: 300px; bottom: -6px; }
+    @media (max-width: 960px) { .hero .spin { left: auto; right: 0; bottom: -10px; width: 108px; height: 108px; } }
+    @media (max-width: 600px) {
+      .lead-card.p0 { top: 50px; left: 0; }
+      .lead-card.p1 { left: auto; right: 0; top: 190px; }
+      .lead-card.p2 { top: 345px; left: 0; }
+      .lead-card.enter { top: 0; left: 20px; }
+      .lead-card.out { top: 470px; left: 20px; }
+      .lead-card.out.bad { left: -200px; }
+    }
+
+    /* Faixas */
+    .bands { background: url(assets/grain.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, var(--deep) 50%); position: relative; height: 230px; overflow: hidden; margin: -10px 0; z-index: 2; pointer-events: none; }
+    .band { position: absolute; left: -5%; width: 110%; top: 50%; overflow: hidden; white-space: nowrap; padding: 22px 0; }
+    .band.a { background: var(--green); color: #fff; transform: translateY(-50%) rotate(-3deg); z-index: 2; box-shadow: 0 20px 40px -20px rgba(28,124,84,.6); }
+    .band.b { background: var(--sage); color: var(--green); transform: translateY(-50%) rotate(3deg); }
+    .track { display: inline-flex; align-items: center; gap: 40px; padding-right: 40px; animation: mq 38s linear infinite; font-size: clamp(30px, 4.2vw, 54px); font-weight: 800; letter-spacing: -0.03em; }
+    .band.b .track { animation-direction: reverse; animation-duration: 46s; }
+    .track .mk { width: .8em; height: .8em; flex: none; }
+    .track em { font-style: normal; -webkit-text-stroke: 1.5px currentColor; color: transparent; }
+    @keyframes mq { to { transform: translateX(-50%); } }
+
+    /* Cronómetro */
+    .callout { position: relative; overflow: hidden; }
+    .timer { position: relative; width: 96px; height: 96px; flex: none; display: grid; place-items: center; }
+    .timer svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .timer circle { fill: none; stroke-width: 6; }
+    .timer .tr { stroke: rgba(224,65,75,.18); }
+    .timer .tp { stroke: var(--coral); stroke-linecap: round; stroke-dasharray: 276.5; stroke-dashoffset: 276.5; transition: stroke-dashoffset 1s linear; }
+    .timer b { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--coral); }
+    .callout .small-line { display: block; font-size: 15px; font-weight: 500; color: var(--ink-2); margin-top: 10px; letter-spacing: 0; }
+    .callout p b.t { color: var(--coral); font-variant-numeric: tabular-nums; }
+
+    /* Pain hover */
+    .pain { transition: background .3s; position: relative; }
+    .pain-num { transition: transform .3s; }
+    .pain:hover .pain-num { transform: scale(1.35); }
+
+    /* Shimmer testemunhos */
+    .skel i { background: linear-gradient(90deg, var(--paper-2) 0%, #E6E3DA 50%, var(--paper-2) 100%); background-size: 200% 100%; animation: sh 1.8s linear infinite; }
+    @keyframes sh { to { background-position: -200% 0; } }
+
+
+    /* Papéis: junção */
+    .roles { position: relative; }
+    .roles-join { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; font-size: 34px; font-weight: 800; color: var(--green); z-index: 2; box-shadow: 0 10px 30px -10px rgba(0,0,0,.2); }
+    @media (max-width: 800px) { .roles-join { top: 50%; width: 60px; height: 60px; font-size: 28px; } }
+
+    /* Sobre: selo */
+    .about-visual .spin { right: -6%; bottom: -2%; width: 30%; height: 30%; }
+
+    /* Steps: linha de progresso */
+    .step-n { transition: transform .4s cubic-bezier(.3,1.6,.5,1), background .3s; }
+    .step:hover .step-n { transform: scale(1.12) rotate(-8deg); background: var(--ink); }
+
+    /* CTA final */
+    .final .circle-bg { transform: translateY(-50%) scale(var(--s, .5)); transition: transform .1s linear; }
+    .final h2 { font-size: clamp(40px, 6vw, 80px); }
+    .final .spin { left: auto; right: 22%; top: 16%; width: 120px; height: 120px; }
+    @media (max-width: 760px) { .final .circle-bg { transform: scale(var(--s, .5)); } .final .spin { right: 6%; top: auto; bottom: 30px; width: 90px; height: 90px; } }
+
+    /* Rodapé gigante */
+    .giant { padding: 40px 0 10px; overflow: hidden; }
+    .giant img { width: 100%; height: auto; opacity: .95; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wd > span, .hero .sub, .hero .cta-row, .hero .eyebrow, .circle { transform: none !important; opacity: 1 !important; transition: none !important; }
+      .track, .spin-rot, .skel i { animation: none !important; }
+    }
+
+    /* ===== Dobras escuras ===== */
+    .alt, .final { background-color: var(--deep); color: var(--on-deep); }
+    .alt .body, .alt .pain p, .final .sub, .alt .roles-note { color: var(--on-deep-2); }
+    .alt .sub { color: var(--on-deep); }
+    .alt .g, .final .g { color: var(--mint); }
+    .alt .pain-grid, .alt .pain, .alt .pain:nth-child(even) { border-color: rgba(255,255,255,.14); }
+    .alt .btn:not(.btn-green), .final .btn { background: var(--on-deep); color: var(--ink); border-color: var(--on-deep); }
+    .alt .btn:not(.btn-green):hover, .final .btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .alt .step, .alt form { color: var(--ink); }
+    .alt .services, .alt .services div { border-color: rgba(255,255,255,.14); }
+    .alt .services span, .alt .gets b { color: var(--mint); }
+    .alt .gets b { background: rgba(143,211,176,.14); }
+    .alt .contact-line { color: var(--on-deep-2); }
+    .alt .contact-line a { color: var(--on-deep); border-color: var(--mint); }
+    .final .cta-note { color: rgba(244,243,238,.6); }
+    .alt form { box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); border-color: transparent; }
+
+    /* Comparação */
+    .vs { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: stretch; }
+    .vs-col { border-radius: var(--radius); padding: 40px 44px; }
+    .vs-col.tp { background: var(--green); color: #fff; }
+    .vs-col.ag { background: var(--paper-2); color: var(--ink-2); }
+    .vs-col ul { list-style: none; display: grid; margin-top: 8px; }
+    .vs-col li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; padding: 16px 0; font-size: 17px; font-weight: 600; border-bottom: 1px solid rgba(0,0,0,.08); }
+    .vs-col.tp li { border-color: rgba(255,255,255,.18); }
+    .vs-col li:last-child { border-bottom: 0; }
+    .vs-col li::before { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+    .vs-col.tp li::before { content: '✓'; background: #fff; color: var(--green); }
+    .vs-col.ag li::before { content: '✕'; background: rgba(224,65,75,.12); color: var(--coral); }
+    .vs-col.ag li { font-weight: 500; }
+    @media (max-width: 800px) { .vs { grid-template-columns: 1fr; } .vs-col { padding: 30px 26px; } .vs-col li { font-size: 16px; } }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" aria-label="TurnPoint, início"><img src="assets/logo-cor-grafite.svg" alt="TurnPoint"></a>
+    <ul>
+      <li><a href="#sistema">O sistema</a></li>
+      <li><a href="#papeis">Como trabalhamos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#formulario" class="btn">Diagnóstico gratuito</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Marketing e automação para empresas de serviços</div>
+        <h1>Mais pedidos de <span class="g">orçamento.</span><br>Menos tempo perdido.</h1>
+        <p class="sub">Tratamos dos anúncios, da página e das automações que respondem e filtram cada contacto. Assim, só fala com quem quer mesmo avançar.</p>
+        <div class="cta-row" style="margin-top:36px">
+          <a href="#formulario" class="btn">Quero o diagnóstico gratuito <span class="arrow">→</span></a>
+          <a href="#sistema" class="btn btn-ghost">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="circle"></div>
+        <div class="ping" id="ping">Novo pedido respondido em 1m 40s</div>
+        <svg class="spin hero-spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp1" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="100" fill="#1F2B26"/><g class="spin-rot"><text font-size="14.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cp1" textLength="448" lengthAdjust="spacing">TURNPOINT · MARKETING · AUTOMAÇÃO · </textPath></text></g><g transform="translate(98 100) scale(.1)" fill="#8FD3B0"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></g></svg>
+
+        <div id="feed"></div>
+        <div class="lead-card p0" data-static>
+          <div class="lc-top"><div><div class="lc-name">Pedido #1042</div><div class="lc-meta">Formulário · Faro</div></div><span class="score">87</span></div>
+          <div class="bar"><i style="width:87%"></i></div>
+          <div class="tags"><span>Orçamento definido</span><span>Decisor</span></div>
+        </div>
+        <div class="lead-card p1" data-static>
+          <div class="lc-top"><div><div class="lc-name">Pedido #1043</div><div class="lc-meta">WhatsApp · Lagos</div></div><span class="score">74</span></div>
+          <div class="bar"><i style="width:74%"></i></div>
+          <div class="tags"><span>Urgente</span><span>Na zona</span><span>Prioridade 1</span></div>
+        </div>
+        <div class="lead-card p2" data-static>
+          <div class="lc-top"><div><div class="lc-name">Pedido #1044</div><div class="lc-meta">Meta Ads · Lisboa</div></div><span class="score low">21</span></div>
+          <div class="bar low"><i style="width:21%"></i></div>
+          <div class="tags"><span>Fora da zona</span><span>Só a pesquisar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sectors">
+      <strong>Para quem trabalhamos:</strong>
+      <span>HVAC e climatização</span><span>Energia solar</span><span>Construção e remodelação</span><span>Home staging</span><span>Imobiliário</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAIXAS -->
+<div class="bands" aria-hidden="true">
+  <div class="band b"><div class="track"><span>Menos ruído</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais vendas</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos espera</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais clientes</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos ruído</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais vendas</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos espera</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais clientes</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos ruído</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais vendas</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos espera</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais clientes</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos ruído</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais vendas</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Menos espera</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Mais clientes</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg></div></div>
+  <div class="band a"><div class="track"><span>Atrair</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Converter</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Filtrar</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Responder</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span><em>Fechar.</em></span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Atrair</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Converter</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Filtrar</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Responder</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span><em>Fechar.</em></span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Atrair</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Converter</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Filtrar</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Responder</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span><em>Fechar.</em></span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Atrair</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Converter</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Filtrar</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span>Responder</span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg><span><em>Fechar.</em></span><svg class="mk" viewBox="-260 -250 540 500" aria-hidden="true" fill="currentColor"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></svg></div></div>
+</div>
+
+<!-- 2. DOR -->
+<section class="alt" id="dor">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>O problema não é falta de trabalho.<br>É não saber <span class="c">quando</span> ele chega.</h2>
+      <p class="body">Há meses em que o telefone não pára e meses em que ninguém liga. E, quando os pedidos chegam, alguns perdem-se antes de alguém responder.</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain rv">
+        <div class="pain-num">01</div>
+        <h3>Depende do boca-a-boca e de meses bons</h3>
+        <p>Quando as recomendações abrandam, a agenda também. Não há forma de saber o que vem no próximo mês.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">02</div>
+        <h3>Paga anúncios, mas não sabe quais trazem clientes</h3>
+        <p>Vê cliques e gostos, mas não sabe quanto custou cada pedido nem quais acabaram em obra.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">03</div>
+        <h3>Pedidos espalhados, alguns sem resposta</h3>
+        <p>WhatsApp, email, telefone e formulário, cada um no seu canto. Quem pediu orçamento às 21h fala com a concorrência antes de si.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">04</div>
+        <h3>Horas ao telefone com quem só queria o preço</h3>
+        <p>Curiosos, pedidos fora da zona, orçamentos que nunca vão existir. O tempo vai-se e os bons contactos ficam para depois.</p>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero perceber onde estou a perder clientes <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RESULTADOS / TESTEMUNHOS -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Os primeiros resultados estão a ser <span class="g">medidos.</span></h2>
+      <p class="body">Não vamos inventar números. Assim que os primeiros clientes fecharem o primeiro ciclo, os testemunhos ficam aqui.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:70%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Climatização · Algarve</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:55%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Home staging</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:80%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Construção e remodelação</small></div></div>
+      </div>
+    </div>
+
+    <div class="measure rv">
+      <div><strong>Tempo até responder</strong><p>Quanto tempo passa entre o pedido e a primeira resposta.</p></div>
+      <div><strong>Pedidos com o perfil certo</strong><p>Quantos são da sua zona, do seu serviço e com orçamento.</p></div>
+      <div><strong>De onde vêm os clientes</strong><p>Que anúncio ou canal trouxe quem fechou, não só quem contactou.</p></div>
+      <div><strong>Valor em orçamentos abertos</strong><p>Quanto dinheiro está em cima da mesa, e em que fase.</p></div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero ser um dos próximos casos <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SISTEMA -->
+<section class="alt" id="sistema">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Do anúncio à chamada, tudo <span class="g">ligado.</span></h2>
+      <p class="body">Este é o Sistema TurnPoint. Não são peças soltas: cada passo prepara o seguinte, até lhe chegar só quem vale uma chamada.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="step-n">1</div>
+        <h3>Atrair</h3>
+        <p>Anúncios no Facebook, Instagram e Google para quem procura o seu serviço na sua zona.</p>
+        <div class="out">Procura na sua zona</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">2</div>
+        <h3>Converter</h3>
+        <p>Uma página simples, com uma só ação: pedir orçamento.</p>
+        <div class="out">Visitas que viram pedidos</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">3</div>
+        <h3>Filtrar</h3>
+        <p>Perguntas certas antes do contacto: zona, orçamento e prazo. Quem não encaixa não lhe ocupa a agenda.</p>
+        <div class="out">Só passa quem encaixa</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">4</div>
+        <h3>Responder</h3>
+        <p>Resposta automática em minutos, a qualquer hora, e lembretes para nenhum pedido ficar esquecido.</p>
+        <div class="out">Nenhum pedido esquecido</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">5</div>
+        <h3>Medir</h3>
+        <p>Sabe quanto custou cada pedido e quais viraram clientes.</p>
+        <div class="out">Sabe o que dá retorno</div>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero este sistema na minha empresa <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PAPÉIS DEFINIDOS -->
+<section id="papeis">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Nós tratamos do marketing.<br>Você trata da <span class="g">venda.</span></h2>
+      <p class="body">Fica claro desde o primeiro dia o que é nosso e o que é seu. É assim que os pedidos viram clientes.</p>
+    </div>
+
+    <div class="roles">
+      <div class="roles-join" aria-hidden="true">+</div>
+      <div class="role tp rv">
+        <div class="role-tag">Do lado da TurnPoint</div>
+        <h3>Trazemos os pedidos certos</h3>
+        <ul>
+          <li>Conhecer o seu negócio e o cliente que quer atrair</li>
+          <li>Criar os anúncios, os textos e a página</li>
+          <li>Montar as automações e ligar tudo ao seu WhatsApp, email ou CRM</li>
+          <li>Mostrar todos os meses o que custou cada pedido e o que deu retorno</li>
+          <li>Ajustar o que não funciona, sempre</li>
+        </ul>
+      </div>
+      <div class="role cl rv">
+        <div class="role-tag">Do lado da sua empresa</div>
+        <h3>Fecha o negócio</h3>
+        <ul>
+          <li>Responder rápido aos pedidos que chegam</li>
+          <li>Fazer as visitas e os orçamentos</li>
+          <li>Dizer-nos que pedidos eram bons e quais não eram</li>
+          <li>Fechar o negócio</li>
+        </ul>
+      </div>
+    </div>
+    <p class="roles-note rv"><strong>Simples:</strong> nós trazemos as pessoas certas até si. Fechar é consigo. Quando os dois lados cumprem, os números aparecem.</p>
+  </div>
+</section>
+
+<!-- 6. SOBRE -->
+<section class="alt" id="sobre">
+  <div class="wrap about">
+    <div class="about-visual rv" aria-hidden="true">
+      <img class="big" src="assets/favicon.svg" alt="">
+      <svg class="spin about-spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="100" fill="#1F2B26"/><g class="spin-rot"><text font-size="14.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cp2" textLength="448" lengthAdjust="spacing">TURNPOINT · MARKETING · AUTOMAÇÃO · </textPath></text></g><g transform="translate(98 100) scale(.1)" fill="#8FD3B0"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></g></svg>
+    </div>
+    <div>
+      <h2>Marketing feito para quem vende <span class="g">serviços.</span></h2>
+      <p class="sub" style="margin-top:24px">Mais pedidos certos, menos tempo perdido. É só isso que medimos.</p>
+      <p class="body" style="margin-top:20px">A TurnPoint nasceu em Lagos, no Algarve, para ajudar PMEs portuguesas a deixar de depender da sorte para vender. Trabalhamos com climatização, construção, remodelação, home staging e imobiliário: negócios onde cada orçamento vale a pena e cada pedido perdido custa caro.</p>
+
+      <div class="services">
+        <div><span>01</span>Meta Ads e Google Ads</div>
+        <div><span>02</span>Landing pages</div>
+        <div><span>03</span>Automações</div>
+        <div><span>04</span>Assistentes de IA para WhatsApp</div>
+        <div><span>05</span>Filtragem de contactos</div>
+        <div><span>06</span>Conteúdo para redes sociais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PORQUÊ -->
+<section id="porque">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Não é mais uma agência de <span class="g">anúncios.</span></h2>
+      <p class="body">A diferença está no que medimos e no que lhe entregamos.</p>
+    </div>
+
+    <div class="vs">
+      <div class="vs-col tp rv">
+        <div class="role-tag">TurnPoint</div>
+        <ul>
+          <li>Mede pedidos e clientes</li>
+          <li>Filtra antes de lhe passar o contacto</li>
+          <li>Anúncios, página e automações num só sistema</li>
+          <li>Fala com quem faz o trabalho</li>
+          <li>Contas e dados em nome da sua empresa</li>
+        </ul>
+      </div>
+      <div class="vs-col ag rv">
+        <div class="role-tag">Agência tradicional</div>
+        <ul>
+          <li>Mede cliques e alcance</li>
+          <li>Passa tudo, bom e mau</li>
+          <li>Cada coisa com um fornecedor diferente</li>
+          <li>Gestor de conta pelo meio</li>
+          <li>Sai a agência, perde o histórico</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Marcar o diagnóstico gratuito <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA FINAL -->
+<section class="final" id="final">
+  <div class="circle-bg" aria-hidden="true"></div>
+  <svg class="spin final-spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp3" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="100" fill="#1F2B26"/><g class="spin-rot"><text font-size="14.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cp3" textLength="448" lengthAdjust="spacing">TURNPOINT · MARKETING · AUTOMAÇÃO · </textPath></text></g><g transform="translate(98 100) scale(.1)" fill="#8FD3B0"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></g></svg>
+  <div class="wrap rv">
+    <h2>Quantos pedidos está a perder por mês?</h2>
+    <p class="sub">Em 30 minutos mostramos onde se perdem e o que mudar primeiro.</p>
+    <div class="cta-row">
+      <a href="#formulario" class="btn">Quero o diagnóstico gratuito <span class="arrow">→</span></a>
+      <span class="cta-note">Sem compromisso. Resposta em 24h úteis.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="rv">
+      <h2>Antes de <span class="g">avançar.</span></h2>
+      <p class="body" style="margin-top:20px">Ficou alguma dúvida de fora? Escreva no formulário, respondemos a tudo.</p>
+    </div>
+    <div class="rv">
+      <details open>
+        <summary>Qual o investimento mínimo em anúncios?<span class="pm"></span></summary>
+        <p>Recomendamos a partir de [X €]/mês, para haver dados suficientes para afinar. No diagnóstico dizemos o valor certo para a sua zona e o seu serviço.</p>
+      </details>
+      <details>
+        <summary>Garantem vendas?<span class="pm"></span></summary>
+        <p>Não, porque fechar depende de si. O que garantimos é que cada pedido chega rápido, filtrado e com a informação de que precisa para decidir se vale a visita.</p>
+      </details>
+      <details>
+        <summary>Preciso de mudar as ferramentas que já uso?<span class="pm"></span></summary>
+        <p>Na maioria dos casos, não. Começamos pelo que já tem e ligamos as peças entre si. Só sugerimos uma ferramenta nova quando a atual está mesmo a travar o processo, e explicamos porquê.</p>
+      </details>
+      <details>
+        <summary>Em quanto tempo vejo resultados?<span class="pm"></span></summary>
+        <p>Os primeiros pedidos costumam chegar nas primeiras semanas depois de os anúncios arrancarem. Os primeiros [60 a 90] dias servem para afinar o custo e a qualidade de cada pedido.</p>
+      </details>
+      <details>
+        <summary>A minha empresa é pequena. Faz sentido?<span class="pm"></span></summary>
+        <p>Se recebe pedidos com regularidade e sente que alguns se perdem, faz. O sistema é dimensionado ao seu volume. Se ainda não houver procura suficiente, dizemos-lhe isso no diagnóstico.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FORMULÁRIO -->
+<section class="alt" id="formulario">
+  <div class="wrap form-wrap">
+    <div class="rv">
+      <h2>Peça o seu diagnóstico <span class="g">gratuito.</span></h2>
+      <p class="body" style="margin-top:20px">30 minutos, sem compromisso. Se ainda não precisar de nós, dizemos-lhe.</p>
+      <ul class="gets">
+        <li><b>01</b><span>Onde está a perder pedidos hoje</span></li>
+        <li><b>02</b><span>As 3 mudanças com mais impacto</span></li>
+        <li><b>03</b><span>Um plano e um orçamento à medida do seu volume</span></li>
+      </ul>
+      <p class="contact-line">Prefere falar já? <a id="wa-link" href="#">Envie mensagem no WhatsApp</a></p>
+    </div>
+
+    <form id="leadForm" class="rv" novalidate>
+      <div class="fgrid">
+        <div><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="name" required></div>
+        <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
+        <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
+        <div>
+          <label for="setor">Setor *</label>
+          <select id="setor" name="setor" required>
+            <option value="">Selecionar</option>
+            <option>HVAC e climatização</option>
+            <option>Energia solar</option>
+            <option>Construção e remodelação</option>
+            <option>Home staging</option>
+            <option>Imobiliário</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div>
+          <label for="volume">Pedidos de orçamento por mês *</label>
+          <select id="volume" name="volume" required>
+            <option value="">Selecionar</option>
+            <option>Menos de 20</option>
+            <option>20 a 50</option>
+            <option>50 a 100</option>
+            <option>Mais de 100</option>
+          </select>
+        </div>
+        <div class="full"><label for="mensagem">Qual é hoje o maior problema com os seus pedidos?</label><textarea id="mensagem" name="mensagem" placeholder="Ex.: demoramos a responder, recebemos muitos pedidos sem interesse..."></textarea></div>
+        <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> Aceito que a TurnPoint use estes dados para me contactar sobre este pedido.</label></div>
+      </div>
+      <button type="submit" class="btn btn-green">Quero o meu diagnóstico gratuito <span class="arrow">→</span></button>
+      <p class="form-msg" id="formMsg">Preencha os campos obrigatórios, por favor.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <a id="f-email" href="#"></a>
+      <a id="f-phone" href="#"></a>
+    </div>
+    <div>© <span id="yr"></span> TurnPoint · Lagos, Algarve</div>
+  </div>
+  <div class="wrap giant"><img src="assets/logo-cor-grafite.svg" alt="" aria-hidden="true"></div>
+</footer>
+
+<div class="sticky" id="sticky"><a href="#formulario" class="btn btn-green">Diagnóstico gratuito <span class="arrow">→</span></a></div>
+
+<script>
+  // Webhook do Make (colar aqui o URL). Se ficar vazio, o formulário só redireciona.
+  const WEBHOOK_URL = '';
+
+  // Contactos obfuscados
+  (function () {
+    const u = ['pedro.costa', 'turnpoint', 'pt'];
+    const email = u[0] + '@' + u[1] + '.' + u[2];
+    const phone = [9,6,6,2,8,5,3,7,3].join('');
+    const e = document.getElementById('f-email'), p = document.getElementById('f-phone');
+    e.textContent = email; e.href = 'mai' + 'lto:' + email;
+    p.textContent = '+351 ' + phone.slice(0,3) + ' ' + phone.slice(3,6) + ' ' + phone.slice(6); p.href = 'tel:+351' + phone;
+    document.getElementById('wa-link').href = 'https://wa.me/351' + phone;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+
+  // Header e CTA fixo em mobile
+  const header = document.querySelector('header'), sticky = document.getElementById('sticky');
+  const form = document.getElementById('formulario');
+  function onScroll() {
+    header.classList.toggle('scrolled', scrollY > 20);
+    const r = form.getBoundingClientRect();
+    sticky.classList.toggle('show', scrollY > 600 && r.top > innerHeight);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Animações de entrada
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+
+  // ===== Camada "humpf" =====
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Título palavra a palavra
+  (function () {
+    const h = document.querySelector('.hero h1'); let i = 0;
+    (function wrap(node) {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(' ')); return; }
+            const o = document.createElement('span'); o.className = 'wd';
+            const n = document.createElement('span'); n.style.setProperty('--d', i++); n.textContent = t;
+            o.appendChild(n); f.appendChild(o);
+          });
+          ch.replaceWith(f);
+        } else if (ch.nodeName !== 'BR') wrap(ch);
+      });
+    })(h);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+  })();
+
+  // Barra de progresso + círculo final
+  const prog = document.getElementById('progress'), fin = document.getElementById('final');
+  function onScroll2() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    const r = fin.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .4)));
+    fin.style.setProperty('--s', (.45 + t * .75).toFixed(3));
+  }
+  addEventListener('scroll', onScroll2, { passive: true }); onScroll2();
+
+  // Feed de leads no hero
+  (function () {
+    const vis = document.querySelector('.hero-visual'), ping = document.getElementById('ping');
+    const pool = [
+      ['Formulário · Faro', 91, ['Orçamento definido', 'Decisor']],
+      ['WhatsApp · Portimão', 18, ['Só a pesquisar']],
+      ['Google Ads · Loulé', 82, ['Urgente', 'Na zona']],
+      ['Meta Ads · Lisboa', 24, ['Fora da zona']],
+      ['Telefone · Lagos', 76, ['Prioridade 1', 'Obra em curso']],
+      ['Email · Albufeira', 69, ['Pediu visita']],
+      ['Formulário · Tavira', 12, ['Sem orçamento']],
+      ['WhatsApp · Silves', 88, ['Decisor', 'Prazo curto']],
+    ];
+    let k = 0, id = 1045;
+    const cards = [...vis.querySelectorAll('.lead-card')];
+    cards.forEach(c => { const low = !!c.querySelector('.score.low'); if (low) c.dataset.bad = 1; c.insertAdjacentHTML('beforeend', low ? '<span class="stamp">Filtrado</span>' : '<span class="stamp ok">Ligar já</span>'); });
+    function make() {
+      const [meta, sc, tags] = pool[k++ % pool.length], low = sc < 40;
+      const c = document.createElement('div'); c.className = 'lead-card enter';
+      if (low) c.dataset.bad = 1;
+      c.innerHTML = '<div class="lc-top"><div><div class="lc-name">Pedido #' + (id++) + '</div><div class="lc-meta">' + meta + '</div></div><span class="score' + (low ? ' low' : '') + '">0</span></div><div class="bar' + (low ? ' low' : '') + '"><i style="width:0%"></i></div><div class="tags">' + tags.map(t => '<span>' + t + '</span>').join('') + '</div><span class="stamp' + (low ? '' : ' ok') + '">' + (low ? 'Filtrado' : 'Ligar já') + '</span>';
+      c.dataset.score = sc; return c;
+    }
+    function count(el, to) {
+      const t0 = performance.now();
+      (function f(t) { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+    }
+    function step() {
+      const cur = [...vis.querySelectorAll('.lead-card:not(.out)')];
+      const p2 = cur.find(c => c.classList.contains('p2')), p1 = cur.find(c => c.classList.contains('p1')), p0 = cur.find(c => c.classList.contains('p0'));
+      if (p2) { p2.classList.remove('p2'); p2.classList.add('out'); if (p2.dataset.bad) p2.classList.add('bad'); setTimeout(() => p2.remove(), 1000); }
+      if (p1) { p1.classList.replace('p1', 'p2'); }
+      if (p0) { p0.classList.replace('p0', 'p1'); setTimeout(() => p0.classList.add('stamped'), 650); }
+      const n = make(); vis.appendChild(n); n.getBoundingClientRect();
+      n.classList.replace('enter', 'p0');
+      setTimeout(() => { count(n.querySelector('.score'), +n.dataset.score); n.querySelector('.bar i').style.width = n.dataset.score + '%'; }, 450);
+      if (!n.dataset.bad) setTimeout(() => { const s = 25 + Math.floor(Math.random() * 80); ping.textContent = 'Pedido #' + (id - 1) + ' respondido em ' + (s >= 60 ? '1m ' + (s - 60) + 's' : s + 's'); ping.classList.remove('flash'); void ping.offsetWidth; ping.classList.add('flash'); }, 1300);
+    }
+    if (!reduce) {
+      let timer = null;
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && !timer) { timer = setInterval(step, 3200); }
+        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      })).observe(vis);
+    }
+  })();
+
+
+  // Botões magnéticos
+  if (fine && !reduce) document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; });
+    b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+  });
+
+  // Formulário
+  document.getElementById('leadForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    const msg = document.getElementById('formMsg');
+    if (!this.checkValidity()) { msg.style.display = 'block'; this.reportValidity(); return; }
+    msg.style.display = 'none';
+    const btn = this.querySelector('button'); btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
+    const data = Object.fromEntries(new FormData(this));
+    data.origem = 'lp-v2'; data.pagina = location.href;
+    try {
+      if (WEBHOOK_URL) await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    } catch (e) { /* segue para a página de obrigado na mesma */ }
+    location.href = '../obrigado/';
+  });
+</script>
+</body>
+</html>
