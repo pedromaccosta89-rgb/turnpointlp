@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurnPoint | Sistemas de Lead Intelligence para PMEs</title>
+  <meta name="description" content="Filtramos, pontuamos e centralizamos os seus leads para que a equipa comercial gaste tempo só com oportunidades com fit e intenção real de compra.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1C7C54;
+      --green-dark: #145C3E;
+      --green-tint: #E8F2ED;
+      --coral: #E0414B;
+      --ink: #0A0A0A;
+      --ink-2: #3A3A3A;
+      --muted: #6B6B6B;
+      --line: #E4E4E1;
+      --paper: #FFFFFF;
+      --paper-2: #F5F5F2;
+      --radius: 18px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    section { padding: 112px 0; position: relative; }
+    .alt { background: var(--paper-2); }
+
+    /* Tipografia */
+    h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.02; font-weight: 800; }
+    h1 { font-size: clamp(44px, 7vw, 88px); }
+    h2 { font-size: clamp(34px, 4.8vw, 60px); }
+    h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 700; }
+    .g { color: var(--green); }
+    .c { color: var(--coral); }
+    .sub { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+    .body { color: var(--ink-2); max-width: 60ch; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 22px;
+    }
+    .eyebrow::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .head { max-width: 780px; margin-bottom: 56px; }
+    .head .body { margin-top: 20px; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 16px; padding: 18px 28px; border-radius: 100px;
+      border: 2px solid var(--ink); cursor: pointer; font-family: inherit;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .btn:hover { background: var(--green); border-color: var(--green); transform: translateY(-2px); }
+    .btn .arrow { transition: transform .2s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-green { background: var(--green); border-color: var(--green); }
+    .btn-green:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); border-color: #fff; }
+    .btn-white:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 48px; }
+    .cta-note { font-size: 14px; color: var(--muted); }
+
+    /* Nav */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    header.scrolled { border-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .nav img { height: 34px; width: auto; }
+    .nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+    .nav ul a:hover { color: var(--green); }
+    .nav ul a.btn, .nav ul a.btn:hover { color: #fff; }
+    .nav .btn { padding: 12px 20px; font-size: 14px; }
+    @media (max-width: 900px) { .nav ul li:not(:last-child) { display: none; } }
+
+    /* Hero */
+    .hero { padding: 150px 0 110px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .hero h1 { margin-bottom: 28px; font-size: clamp(42px, 5.6vw, 76px); }
+    .hero .sub { max-width: 30ch; margin-bottom: 16px; }
+    .hero .body { max-width: 46ch; }
+    .hero-visual { position: relative; height: 560px; }
+    .circle {
+      position: absolute; width: 470px; height: 470px; border-radius: 50%;
+      background: var(--green); right: -20px; bottom: 0;
+    }
+    .lead-card {
+      position: absolute; background: #fff; border-radius: 16px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.06);
+      padding: 20px 22px; width: 300px;
+    }
+    .lead-card.one { top: 40px; left: 10px; transform: rotate(-3deg); }
+    .lead-card.two { top: 230px; left: 140px; transform: rotate(2deg); z-index: 2; }
+    .lead-card.three { top: 410px; left: 40px; transform: rotate(-1.5deg); opacity: .96; }
+    .lc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .lc-name { font-weight: 700; font-size: 15px; }
+    .lc-meta { font-size: 12.5px; color: var(--muted); }
+    .score {
+      font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 100px;
+      background: var(--green-tint); color: var(--green);
+    }
+    .score.low { background: #FCE9EA; color: var(--coral); }
+    .bar { height: 6px; background: var(--paper-2); border-radius: 6px; overflow: hidden; margin: 10px 0 12px; }
+    .bar i { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+    .bar.low i { background: var(--coral); }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tags span { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: var(--paper-2); color: var(--ink-2); }
+    .ping {
+      position: absolute; right: 0; top: 0; z-index: 3;
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 100px; display: flex; align-items: center; gap: 8px;
+    }
+    .ping::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #5BD69A; }
+    .sectors { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--muted); }
+    .sectors strong { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { height: 480px; max-width: 460px; margin: 20px auto 0; width: 100%; }
+      .circle { width: 380px; height: 380px; right: 0; }
+      .lead-card { width: 260px; }
+      .lead-card.two { left: 110px; top: 200px; }
+      .lead-card.three { top: 360px; left: 10px; }
+      .ping { top: 0; right: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-visual { height: 470px; }
+      .circle { width: 320px; height: 320px; right: -10px; bottom: 10px; }
+      .lead-card { width: 236px; padding: 16px 18px; }
+      .lead-card.one { top: 50px; left: 0; }
+      .lead-card.two { left: auto; right: 0; top: 190px; }
+      .lead-card.three { top: 345px; left: 0; }
+    }
+
+    /* Dor */
+    .pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .pain {
+      padding: 40px 40px 40px 0; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 56px 1fr; gap: 8px 18px;
+    }
+    .pain:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line); }
+    .pain-num { font-size: 15px; font-weight: 800; color: var(--coral); padding-top: 3px; }
+    .pain p { grid-column: 2; color: var(--ink-2); font-size: 16px; }
+    .callout {
+      margin-top: 56px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+      background: var(--ink); color: #fff; border-radius: var(--radius); padding: 40px 44px;
+    }
+    .callout .dot { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); }
+    .callout p { font-size: clamp(20px, 2.3vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .callout p span { color: rgba(255,255,255,.6); font-weight: 500; }
+    @media (max-width: 760px) {
+      .pain-grid { grid-template-columns: 1fr; }
+      .pain, .pain:nth-child(even) { padding: 32px 0; border-left: 0; grid-template-columns: 32px 1fr; gap: 8px 12px; }
+      .callout { grid-template-columns: 1fr; padding: 32px; }
+    }
+
+    /* Testemunhos */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi {
+      background: #fff; border: 1.5px dashed #CFCFCB; border-radius: var(--radius);
+      padding: 32px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .testi .q { font-size: 56px; line-height: .6; color: var(--green); font-weight: 800; }
+    .skel { display: grid; gap: 10px; margin: 24px 0; }
+    .skel i { height: 10px; border-radius: 6px; background: var(--paper-2); display: block; }
+    .soon { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 6px 12px; border-radius: 100px; }
+    .testi-who { display: flex; align-items: center; gap: 12px; }
+    .testi-who .av { width: 40px; height: 40px; border-radius: 50%; background: var(--paper-2); }
+    .testi-who small { color: var(--muted); font-size: 13px; display: block; line-height: 1.3; }
+    .measure { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .measure div { border-top: 3px solid var(--green); padding-top: 18px; }
+    .measure strong { display: block; font-size: 18px; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .measure p { font-size: 15px; color: var(--ink-2); }
+    @media (max-width: 900px) { .testi-grid, .measure { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .testi-grid, .measure { grid-template-columns: 1fr; } }
+
+    /* Sistema */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+    .step {
+      background: #fff; border-radius: var(--radius); padding: 32px 28px 36px; position: relative;
+      border: 1px solid var(--line); transition: transform .25s, border-color .25s;
+    }
+    .step:hover { transform: translateY(-4px); border-color: var(--green); }
+    .step-n {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 28px;
+    }
+    .step h3 { margin-bottom: 12px; }
+    .step p { font-size: 15.5px; color: var(--ink-2); }
+    .step .out { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--green); }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute; top: 59px; right: -21px; width: 22px; height: 2px; background: var(--green);
+    }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .step::after { display: none; } }
+    @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+
+    /* Papéis */
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .role { border-radius: var(--radius); padding: 44px; }
+    .role.tp { background: var(--green); color: #fff; }
+    .role.cl { background: var(--paper-2); }
+    .role-tag { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 10px; }
+    .role h3 { font-size: 30px; margin-bottom: 28px; }
+    .role ul { list-style: none; display: grid; gap: 16px; }
+    .role li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 16px; line-height: 1.5; }
+    .role li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; margin-top: 8px; background: currentColor; }
+    .role.cl li::before { background: var(--ink); }
+    .role.tp li { color: rgba(255,255,255,.92); }
+    .roles-note { margin-top: 28px; font-size: 16px; color: var(--ink-2); max-width: 70ch; }
+    .roles-note strong { color: var(--ink); }
+    @media (max-width: 800px) { .roles { grid-template-columns: 1fr; } .role { padding: 32px; } }
+
+    /* Sobre */
+    .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: center; }
+    .about-visual { position: relative; aspect-ratio: 1; max-width: 440px; }
+    .about-visual .big { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .about-visual .small { position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); right: -4%; bottom: 2%; }
+    .about .body + .body { margin-top: 16px; }
+    .services { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .services div { padding: 18px 0; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+    .services div:nth-child(odd) { padding-right: 16px; }
+    .services span { color: var(--green); font-size: 13px; font-weight: 800; }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 48px; } .about-visual { max-width: 300px; } }
+    @media (max-width: 520px) { .services { grid-template-columns: 1fr; } }
+
+    /* Porquê */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; }
+    .why .ico { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; margin-bottom: 22px; }
+    .why .ico svg { width: 22px; height: 22px; }
+    .why h3 { margin-bottom: 10px; }
+    .why p { color: var(--ink-2); font-size: 16px; }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* CTA final */
+    .final { background: var(--ink); color: #fff; overflow: hidden; padding: 128px 0; }
+    .final .circle-bg { position: absolute; width: 620px; height: 620px; border-radius: 50%; background: var(--green); right: -180px; top: 50%; transform: translateY(-50%); }
+    .final .wrap { position: relative; z-index: 1; }
+    .final h2 { max-width: 14ch; }
+    .final .sub { color: rgba(255,255,255,.8); max-width: 34ch; margin-top: 24px; }
+    @media (max-width: 760px) { .final .circle-bg { width: 380px; height: 380px; right: -200px; top: auto; bottom: -160px; transform: none; } }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; padding: 26px 0; display: flex; justify-content: space-between; gap: 24px;
+      font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .pm { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; transition: background .2s; }
+    summary .pm::before, summary .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--ink); transform: translate(-50%,-50%); transition: transform .2s; }
+    summary .pm::after { transform: translate(-50%,-50%) rotate(90deg); }
+    details[open] summary .pm { background: var(--green); border-color: var(--green); }
+    details[open] summary .pm::before, details[open] summary .pm::after { background: #fff; }
+    details[open] summary .pm::after { transform: translate(-50%,-50%) rotate(0); }
+    details p { padding: 0 56px 28px 0; color: var(--ink-2); }
+    @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* Formulário */
+    .form-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+    .gets { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
+    .gets li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .gets b { width: 40px; height: 40px; border-radius: 50%; background: var(--green-tint); color: var(--green); display: grid; place-items: center; font-size: 14px; }
+    .contact-line { margin-top: 36px; font-size: 15px; color: var(--muted); }
+    .contact-line a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--green); }
+    form { background: #fff; border-radius: 22px; padding: 40px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.15); }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    input, select, textarea {
+      width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+      padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper-2);
+      outline: none; transition: border-color .2s, background .2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; }
+    textarea { resize: vertical; min-height: 96px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); font-weight: 400; }
+    .consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--green); }
+    form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .form-msg { margin-top: 14px; font-size: 14px; color: var(--coral); display: none; }
+    @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } }
+    @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } form { padding: 28px 22px; } }
+
+    /* Footer */
+    footer { padding: 56px 0; border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; color: var(--muted); }
+    .foot img { height: 30px; width: auto; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--green); }
+
+    /* Sticky mobile */
+    .sticky { display: none; }
+    @media (max-width: 760px) {
+      section { padding: 80px 0; }
+      .hero { padding: 120px 0 80px; }
+      .sticky {
+        display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+        transform: translateY(140%); transition: transform .3s;
+      }
+      .sticky.show { transform: none; }
+      .sticky .btn { width: 100%; justify-content: center; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+    }
+
+    /* Reveal */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" aria-label="TurnPoint, início"><img src="assets/logo-cor.svg" alt="TurnPoint"></a>
+    <ul>
+      <li><a href="#sistema">O sistema</a></li>
+      <li><a href="#papeis">Como trabalhamos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#formulario" class="btn">Diagnóstico gratuito</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Lead Intelligence para PMEs</div>
+        <h1>O seu comercial devia estar a <span class="g">fechar.</span><br>Não a filtrar leads.</h1>
+        <p class="sub">Montamos o sistema que qualifica, pontua e responde a cada lead, para a equipa só falar com quem tem intenção real de compra.</p>
+        <div class="cta-row" style="margin-top:36px">
+          <a href="#formulario" class="btn">Quero o diagnóstico gratuito <span class="arrow">→</span></a>
+          <a href="#sistema" class="btn btn-ghost">Ver o sistema</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="circle"></div>
+        <div class="ping">Novo lead respondido em 1m 40s</div>
+
+        <div class="lead-card one">
+          <div class="lc-top"><div><div class="lc-name">Lead #1042</div><div class="lc-meta">Formulário · Faro</div></div><span class="score">87</span></div>
+          <div class="bar"><i style="width:87%"></i></div>
+          <div class="tags"><span>Orçamento definido</span><span>Decisor</span></div>
+        </div>
+        <div class="lead-card two">
+          <div class="lc-top"><div><div class="lc-name">Lead #1043</div><div class="lc-meta">WhatsApp · Lagos</div></div><span class="score">74</span></div>
+          <div class="bar"><i style="width:74%"></i></div>
+          <div class="tags"><span>Urgente</span><span>Fit alto</span><span>Prioridade 1</span></div>
+        </div>
+        <div class="lead-card three">
+          <div class="lc-top"><div><div class="lc-name">Lead #1044</div><div class="lc-meta">Meta Ads · Lisboa</div></div><span class="score low">21</span></div>
+          <div class="bar low"><i style="width:21%"></i></div>
+          <div class="tags"><span>Fora da zona</span><span>Só a pesquisar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sectors">
+      <strong>Para quem trabalhamos:</strong>
+      <span>HVAC e climatização</span><span>Energia solar</span><span>Construção e remodelação</span><span>Home staging</span><span>Imobiliário</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DOR -->
+<section class="alt" id="dor">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">O problema</div>
+      <h2>Não lhe faltam leads.<br>Falta-lhe um <span class="c">sistema</span> para elas.</h2>
+      <p class="body">Os pedidos chegam. O que acontece a seguir é que decide se viram clientes. E é aí que a maioria das PMEs perde dinheiro sem dar por isso: no tempo de resposta, na triagem e no follow-up que nunca chegou a acontecer.</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain rv">
+        <div class="pain-num">01</div>
+        <h3>Horas gastas com quem nunca vai comprar</h3>
+        <p>Sem triagem, a equipa liga para toda a gente. Curiosos, pedidos fora da zona, orçamentos que nunca vão existir. A energia vai-se e os bons contactos ficam para depois.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">02</div>
+        <h3>O lead quente que ficou à espera</h3>
+        <p>Pediu orçamento às 21h e só teve resposta no dia seguinte. Entretanto, já tinha falado com a concorrência. Quem responde primeiro tem quase sempre vantagem.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">03</div>
+        <h3>Todos os contactos parecem iguais</h3>
+        <p>Sem uma forma de pontuar, não sabe quem merece a primeira chamada. A oportunidade grande recebe o mesmo tratamento que o pedido de informação.</p>
+      </div>
+      <div class="pain rv">
+        <div class="pain-num">04</div>
+        <h3>Cinco canais, nenhum centralizado</h3>
+        <p>Email, formulário, WhatsApp, telefone e redes sociais, cada um no seu canto. Os pedidos perdem-se, o follow-up esquece-se e ninguém sabe ao certo o que está no pipeline.</p>
+      </div>
+    </div>
+
+    <div class="callout rv">
+      <div class="dot" aria-hidden="true"></div>
+      <p>O custo que vê é o custo por lead. <span>O que não vê é a receita que ficou por fechar porque ninguém respondeu a tempo.</span></p>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero perceber onde estou a perder leads <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RESULTADOS / TESTEMUNHOS -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Resultados</div>
+      <h2>Os primeiros casos estão a ser escritos <span class="g">agora.</span></h2>
+      <p class="body">Preferimos mostrar resultados reais a inventar números. Os testemunhos dos clientes atuais entram aqui assim que os sistemas completarem o primeiro ciclo de medição.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:70%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Climatização · Algarve</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:55%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Home staging</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:80%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Construção e remodelação</small></div></div>
+      </div>
+    </div>
+
+    <div class="measure rv">
+      <div><strong>Tempo de resposta</strong><p>Quanto tempo passa entre o pedido e o primeiro contacto.</p></div>
+      <div><strong>Taxa de qualificação</strong><p>Que parte dos leads tem fit real com o seu serviço.</p></div>
+      <div><strong>Conversão por canal</strong><p>De onde vêm os clientes, não apenas os contactos.</p></div>
+      <div><strong>Pipeline em valor</strong><p>Quanto dinheiro está em aberto e em que fase.</p></div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero ser um dos próximos casos <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SISTEMA -->
+<section class="alt" id="sistema">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">O sistema TurnPoint</div>
+      <h2>Quatro camadas. Um único <span class="g">fluxo.</span></h2>
+      <p class="body">Não entregamos peças soltas. Cada camada alimenta a seguinte, até a sua equipa receber só os contactos que valem uma chamada.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="step-n">1</div>
+        <h3>Centralizar</h3>
+        <p>Formulários, WhatsApp, email, telefone e anúncios a cair no mesmo sítio. Nenhum pedido fica perdido numa caixa de entrada.</p>
+        <div class="out">Um só ponto de entrada</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">2</div>
+        <h3>Qualificar</h3>
+        <p>Perguntas certas, no momento certo. Zona, orçamento, prazo e tipo de serviço filtram quem não tem fit antes de chegar à equipa.</p>
+        <div class="out">Só passa quem tem fit</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">3</div>
+        <h3>Pontuar</h3>
+        <p>Cada lead recebe um score por perfil e intenção. A equipa sabe quem contactar primeiro e porquê.</p>
+        <div class="out">Prioridades claras</div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">4</div>
+        <h3>Responder e acompanhar</h3>
+        <p>Resposta automática em minutos, a qualquer hora, e uma cadência de follow-up que não deixa oportunidades morrer em silêncio.</p>
+        <div class="out">Nenhum lead esquecido</div>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero este sistema na minha empresa <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PAPÉIS DEFINIDOS -->
+<section id="papeis">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Papéis definidos</div>
+      <h2>Cada um sabe o que lhe <span class="g">cabe.</span></h2>
+      <p class="body">Um sistema só funciona quando as responsabilidades estão claras desde o primeiro dia. Isto é o que fica do nosso lado e o que fica do seu.</p>
+    </div>
+
+    <div class="roles">
+      <div class="role tp rv">
+        <div class="role-tag">Do lado da TurnPoint</div>
+        <h3>Construímos e mantemos o sistema</h3>
+        <ul>
+          <li>Diagnóstico do funil atual e dos pontos onde se perdem leads</li>
+          <li>Desenho dos critérios de qualificação e do modelo de scoring</li>
+          <li>Montagem das automações, integrações e respostas automáticas</li>
+          <li>Gestão de campanhas Meta e Google Ads, quando fazem parte do plano</li>
+          <li>Relatório regular com os números que importam e ajustes contínuos</li>
+        </ul>
+      </div>
+      <div class="role cl rv">
+        <div class="role-tag">Do lado da sua empresa</div>
+        <h3>Fecha as oportunidades</h3>
+        <ul>
+          <li>Partilhar como funciona a venda hoje: serviços, zonas, preços e cliente ideal</li>
+          <li>Dar acesso às contas e ferramentas necessárias (CRM, anúncios, WhatsApp)</li>
+          <li>Contactar os leads qualificados no prazo combinado</li>
+          <li>Registar o resultado de cada contacto para o sistema aprender</li>
+          <li>Reunião curta de acompanhamento para afinar o que for preciso</li>
+        </ul>
+      </div>
+    </div>
+    <p class="roles-note rv"><strong>Porque é que isto importa:</strong> o sistema entrega oportunidades, mas é a sua equipa que as transforma em faturação. Quando os dois lados cumprem, os resultados aparecem e são mensuráveis.</p>
+  </div>
+</section>
+
+<!-- 6. SOBRE -->
+<section class="alt" id="sobre">
+  <div class="wrap about">
+    <div class="about-visual rv" aria-hidden="true">
+      <img class="big" src="assets/favicon.svg" alt="">
+      <div class="small"></div>
+    </div>
+    <div>
+      <div class="eyebrow">Sobre a TurnPoint</div>
+      <h2>Marketing e automação com um só <span class="g">objetivo.</span></h2>
+      <p class="sub" style="margin-top:24px">Transformar contactos em clientes, sem desperdiçar o tempo da sua equipa.</p>
+      <p class="body" style="margin-top:20px">A TurnPoint nasceu em Lagos, no Algarve, para ajudar PMEs portuguesas a deixar de depender da sorte para vender. Trabalhamos com empresas de climatização, construção, home staging e imobiliário que já têm procura, mas não têm processo para a aproveitar.</p>
+      <p class="body">Falamos de forma direta, medimos tudo e só propomos o que faz sentido para o seu volume e a sua equipa.</p>
+
+      <div class="services">
+        <div><span>01</span>Meta Ads e Google Ads</div>
+        <div><span>02</span>Landing pages de conversão</div>
+        <div><span>03</span>Automações Make.com</div>
+        <div><span>04</span>Agentes de IA para atendimento</div>
+        <div><span>05</span>Qualificação e scoring de leads</div>
+        <div><span>06</span>Conteúdo para redes sociais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PORQUÊ -->
+<section id="porque">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Porquê a TurnPoint</div>
+      <h2>Menos ruído.<br>Mais <span class="g">vendas.</span></h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Foco no lead certo, não no volume</h3>
+        <p>Mais contactos não é o objetivo. Melhores contactos é. Tudo o que montamos serve para filtrar antes de chegar à sua equipa.</p>
+      </div>
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+        <h3>Um sistema, não peças soltas</h3>
+        <p>Anúncios, página, automação e follow-up pensados em conjunto. Não tem de coordenar três fornecedores diferentes.</p>
+      </div>
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Números honestos</h3>
+        <p>Não prometemos percentagens inventadas. Definimos as métricas no início e mostramos a evolução real, boa ou má.</p>
+      </div>
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Fala diretamente com quem faz</h3>
+        <p>Sem gestores de conta pelo meio. Quem desenha o sistema é quem responde às suas mensagens.</p>
+      </div>
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <h3>Conhece o seu setor</h3>
+        <p>Trabalhamos com serviços para casa e empresas. Sabemos que um pedido de ar condicionado em agosto não pode esperar.</p>
+      </div>
+      <div class="why rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>As contas ficam suas</h3>
+        <p>Anúncios, automações e dados ficam em nome da sua empresa. Se um dia deixarmos de trabalhar juntos, nada se perde.</p>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Marcar o diagnóstico gratuito <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA FINAL -->
+<section class="final">
+  <div class="circle-bg" aria-hidden="true"></div>
+  <div class="wrap rv">
+    <h2>Os seus próximos clientes já estão a pedir orçamento.</h2>
+    <p class="sub">A questão é quem lhes responde primeiro. Vamos garantir que é a sua empresa.</p>
+    <div class="cta-row">
+      <a href="#formulario" class="btn btn-white">Quero o diagnóstico gratuito <span class="arrow">→</span></a>
+      <span class="cta-note" style="color:rgba(255,255,255,.65)">Sem compromisso. Resposta em 24h úteis.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="rv">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2>Antes de <span class="g">avançar.</span></h2>
+      <p class="body" style="margin-top:20px">Ficou alguma dúvida de fora? Escreva no formulário, respondemos a tudo.</p>
+    </div>
+    <div class="rv">
+      <details open>
+        <summary>Preciso de mudar o CRM ou as ferramentas que já uso?<span class="pm"></span></summary>
+        <p>Na maioria dos casos, não. Começamos pelo que já tem e ligamos as peças entre si. Só sugerimos uma ferramenta nova quando a atual está mesmo a travar o processo, e explicamos porquê.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo demora até o sistema estar a funcionar?<span class="pm"></span></summary>
+        <p>Depende do número de canais e integrações, mas a primeira versão costuma ficar ativa em poucas semanas. Depois disso, entramos numa fase de afinação com base nos dados reais.</p>
+      </details>
+      <details>
+        <summary>Também tratam dos anúncios para gerar os leads?<span class="pm"></span></summary>
+        <p>Sim. Gerimos campanhas Meta Ads e Google Ads quando fazem parte do plano. A diferença é que a campanha é pensada para trazer contactos qualificados, não apenas volume.</p>
+      </details>
+      <details>
+        <summary>A minha empresa é pequena. Isto faz sentido para mim?<span class="pm"></span></summary>
+        <p>Se recebe pedidos com regularidade e sente que alguns se perdem, faz. O sistema é dimensionado ao seu volume. Se ainda não houver procura suficiente, dizemos-lhe isso no diagnóstico.</p>
+      </details>
+      <details>
+        <summary>O que acontece no diagnóstico gratuito?<span class="pm"></span></summary>
+        <p>Analisamos como os seus leads chegam, quanto tempo esperam por resposta e onde se perdem. Recebe um resumo com as maiores oportunidades de melhoria e uma proposta adaptada. Sem compromisso.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FORMULÁRIO -->
+<section class="alt" id="formulario">
+  <div class="wrap form-wrap">
+    <div class="rv">
+      <div class="eyebrow">Diagnóstico gratuito</div>
+      <h2>Vamos ver onde está a <span class="g">perder leads.</span></h2>
+      <p class="body" style="margin-top:20px">Preencha o formulário. Analisamos o seu caso e respondemos com um diagnóstico honesto, mesmo que a conclusão seja que ainda não precisa de nós.</p>
+      <ul class="gets">
+        <li><b>01</b><span>Mapa do seu funil atual e dos pontos onde os pedidos se perdem</span></li>
+        <li><b>02</b><span>As três melhorias com mais impacto na velocidade e na qualificação</span></li>
+        <li><b>03</b><span>Proposta de sistema ajustada ao seu volume, equipa e setor</span></li>
+      </ul>
+      <p class="contact-line">Prefere falar já? <a id="wa-link" href="#">Envie mensagem no WhatsApp</a></p>
+    </div>
+
+    <form id="leadForm" class="rv" novalidate>
+      <div class="fgrid">
+        <div><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="name" required></div>
+        <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
+        <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
+        <div>
+          <label for="setor">Setor *</label>
+          <select id="setor" name="setor" required>
+            <option value="">Selecionar</option>
+            <option>HVAC e climatização</option>
+            <option>Energia solar</option>
+            <option>Construção e remodelação</option>
+            <option>Home staging</option>
+            <option>Imobiliário</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div>
+          <label for="volume">Leads por mês *</label>
+          <select id="volume" name="volume" required>
+            <option value="">Selecionar</option>
+            <option>Menos de 20</option>
+            <option>20 a 50</option>
+            <option>50 a 100</option>
+            <option>Mais de 100</option>
+          </select>
+        </div>
+        <div class="full"><label for="mensagem">Qual é hoje o maior problema com os seus leads?</label><textarea id="mensagem" name="mensagem" placeholder="Ex.: demoramos a responder, recebemos muitos pedidos sem interesse..."></textarea></div>
+        <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> Aceito que a TurnPoint use estes dados para me contactar sobre este pedido.</label></div>
+      </div>
+      <button type="submit" class="btn btn-green">Quero o meu diagnóstico gratuito <span class="arrow">→</span></button>
+      <p class="form-msg" id="formMsg">Preencha os campos obrigatórios, por favor.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo-cor.svg" alt="TurnPoint">
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <a id="f-email" href="#"></a>
+      <a id="f-phone" href="#"></a>
+    </div>
+    <div>© <span id="yr"></span> TurnPoint · Lagos, Algarve</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a href="#formulario" class="btn btn-green">Diagnóstico gratuito <span class="arrow">→</span></a></div>
+
+<script>
+  // Webhook do Make (colar aqui o URL). Se ficar vazio, o formulário só redireciona.
+  const WEBHOOK_URL = '';
+
+  // Contactos obfuscados
+  (function () {
+    const u = ['pedro.costa', 'turnpoint', 'pt'];
+    const email = u[0] + '@' + u[1] + '.' + u[2];
+    const phone = [9,6,6,2,8,5,3,7,3].join('');
+    const e = document.getElementById('f-email'), p = document.getElementById('f-phone');
+    e.textContent = email; e.href = 'mai' + 'lto:' + email;
+    p.textContent = '+351 ' + phone.slice(0,3) + ' ' + phone.slice(3,6) + ' ' + phone.slice(6); p.href = 'tel:+351' + phone;
+    document.getElementById('wa-link').href = 'https://wa.me/351' + phone;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+
+  // Header e CTA fixo em mobile
+  const header = document.querySelector('header'), sticky = document.getElementById('sticky');
+  const form = document.getElementById('formulario');
+  function onScroll() {
+    header.classList.toggle('scrolled', scrollY > 20);
+    const r = form.getBoundingClientRect();
+    sticky.classList.toggle('show', scrollY > 600 && r.top > innerHeight);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Animações de entrada
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Formulário
+  document.getElementById('leadForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    const msg = document.getElementById('formMsg');
+    if (!this.checkValidity()) { msg.style.display = 'block'; this.reportValidity(); return; }
+    msg.style.display = 'none';
+    const btn = this.querySelector('button'); btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
+    const data = Object.fromEntries(new FormData(this));
+    data.origem = 'lp-v2'; data.pagina = location.href;
+    try {
+      if (WEBHOOK_URL) await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    } catch (e) { /* segue para a página de obrigado na mesma */ }
+    location.href = '../obrigado/';
+  });
+</script>
+</body>
+</html>
