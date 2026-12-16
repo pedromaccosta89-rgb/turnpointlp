@@ -469,6 +469,19 @@
     .alt .contact-line { color: var(--on-deep-2); }
     .alt .contact-line a { color: var(--on-deep); border-color: var(--mint); }
     .final .cta-note { color: rgba(244,243,238,.6); }
+    .final h2 { font-size: clamp(34px, 4.6vw, 62px); max-width: 20ch; }
+    .final .sub { max-width: 46ch; }
+    .session { margin-top: 36px; max-width: 640px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 28px 30px; }
+    .session h3 { font-size: 20px; color: var(--on-deep); margin-bottom: 20px; }
+    .session ul { list-style: none; display: grid; gap: 20px; }
+    .session li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; }
+    .session li svg { color: var(--coral); margin-top: 1px; }
+    .session b { display: block; font-size: 16.5px; color: var(--on-deep); font-weight: 700; }
+    .session span { display: block; margin-top: 2px; font-size: 15.5px; color: var(--on-deep-2); line-height: 1.5; }
+    .worst { margin-top: 26px; max-width: 640px; font-size: 17px; line-height: 1.55; color: var(--on-deep); }
+    .worst em { font-style: normal; font-weight: 700; color: var(--coral); }
+    .final .cta-row { margin-top: 32px; }
+    @media (max-width: 560px) { .session { padding: 22px 20px; } }
     .alt form { box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); border-color: transparent; }
 
     /* Comparação */
@@ -715,7 +728,16 @@
   <svg class="spin final-spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp3" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="100" fill="#1F2B26"/><g class="spin-rot"><text font-size="14.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cp3" textLength="448" lengthAdjust="spacing">TURNPOINT · MARKETING · AUTOMAÇÃO · </textPath></text></g><g transform="translate(98 100) scale(.1)" fill="#8FD3B0"><path d="M-233,-229 L95,-229 L263,-63 L-20,229 L-87,229 L193,-63 L83,-173 L-233,-173 Z"/><path d="M-233,-134 L73,-134 L129,-78 L-233,-78 Z"/><path d="M50,-37 L117,-37 L-137,229 L-203,229 Z"/><path d="M-65,-37 L2,-37 L-233,211 L-233,138 Z"/></g></svg>
   <div class="wrap rv">
     <h2>Vamos perceber o que pode melhorar no seu negócio.</h2>
-    <p class="sub">É uma conversa de 30 minutos para ver como recebe e trata os pedidos. Não há venda nem proposta. Fica a saber o que melhorar primeiro, mesmo que não trabalhemos juntos.</p>
+    <p class="sub">Uma conversa de 30 minutos para perceber como o seu negócio recebe e trata os pedidos. Sem venda nem proposta.</p>
+    <div class="session">
+      <h3>O que sai desta conversa</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.8 12.4l2.9 2.9 5.5-5.8"/></svg><div><b>Um retrato de como recebe pedidos hoje</b><span>De onde chegam, quem responde e onde se perdem pelo caminho.</span></div></li>
+        <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.8 12.4l2.9 2.9 5.5-5.8"/></svg><div><b>O que mudar primeiro</b><span>As melhorias com mais impacto, por ordem de prioridade.</span></div></li>
+        <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.8 12.4l2.9 2.9 5.5-5.8"/></svg><div><b>Um plano que fica consigo</b><span>Pode aplicá-lo sozinho, com a sua equipa ou com outra empresa. É seu na mesma.</span></div></li>
+      </ul>
+    </div>
+    <p class="worst"><em>No pior cenário,</em> perde 30 minutos e fica a saber o que está a travar os seus pedidos. <em>No melhor,</em> descobre o que mudar para receber mais pedidos qualificados.</p>
     <div class="cta-row">
       <a href="#formulario" class="btn">Quero o diagnóstico gratuito <span class="arrow">→</span></a>
       <span class="cta-note">Sem compromisso.</span>
