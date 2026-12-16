@@ -24,6 +24,10 @@
       --paper: #FBFAF6;
       --paper-2: #F1EFE8;
       --sage: #DCEAE1;
+      --deep: #163A2D;
+      --on-deep: #F4F3EE;
+      --on-deep-2: rgba(244,243,238,.72);
+      --mint: #8FD3B0;
       --radius: 18px;
       --max: 1160px;
     }
@@ -374,7 +378,7 @@
     }
 
     /* Faixas */
-    .bands { background: url(assets/grain.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, var(--paper-2) 50%); position: relative; height: 230px; overflow: hidden; margin: -10px 0; z-index: 2; pointer-events: none; }
+    .bands { background: url(assets/grain.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, var(--deep) 50%); position: relative; height: 230px; overflow: hidden; margin: -10px 0; z-index: 2; pointer-events: none; }
     .band { position: absolute; left: -5%; width: 110%; top: 50%; overflow: hidden; white-space: nowrap; padding: 22px 0; }
     .band.a { background: var(--green); color: #fff; transform: translateY(-50%) rotate(-3deg); z-index: 2; box-shadow: 0 20px 40px -20px rgba(28,124,84,.6); }
     .band.b { background: var(--sage); color: var(--green); transform: translateY(-50%) rotate(3deg); }
@@ -405,7 +409,7 @@
     @keyframes sh { to { background-position: -200% 0; } }
 
     /* Simulação do funil */
-    .flow { position: relative; background: #143A2B; border-radius: 24px; overflow: hidden; margin-bottom: 28px; }
+    .flow { position: relative; background: #0F2B20; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); border-radius: 24px; overflow: hidden; margin-bottom: 28px; }
     .flow canvas { display: block; width: 100%; height: 340px; }
     .flow-top { position: absolute; left: 28px; right: 28px; top: 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: rgba(255,255,255,.6); font-size: 13px; font-weight: 600; pointer-events: none; }
     .flow-top .live { display: inline-flex; gap: 8px; align-items: center; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
@@ -445,6 +449,23 @@
       .wd > span, .hero .sub, .hero .cta-row, .hero .eyebrow, .circle { transform: none !important; opacity: 1 !important; transition: none !important; }
       .track, .spin-rot, .skel i { animation: none !important; }
     }
+
+    /* ===== Dobras escuras ===== */
+    .alt, .final { background-color: var(--deep); color: var(--on-deep); }
+    .alt .body, .alt .pain p, .final .sub, .alt .roles-note { color: var(--on-deep-2); }
+    .alt .sub { color: var(--on-deep); }
+    .alt .g, .final .g { color: var(--mint); }
+    .alt .pain-grid, .alt .pain, .alt .pain:nth-child(even) { border-color: rgba(255,255,255,.14); }
+    .alt .btn:not(.btn-green), .final .btn { background: var(--on-deep); color: var(--ink); border-color: var(--on-deep); }
+    .alt .btn:not(.btn-green):hover, .final .btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .alt .step, .alt form { color: var(--ink); }
+    .alt .services, .alt .services div { border-color: rgba(255,255,255,.14); }
+    .alt .services span, .alt .gets b { color: var(--mint); }
+    .alt .gets b { background: rgba(143,211,176,.14); }
+    .alt .contact-line { color: var(--on-deep-2); }
+    .alt .contact-line a { color: var(--on-deep); border-color: var(--mint); }
+    .final .cta-note { color: rgba(244,243,238,.6); }
+    .alt form { box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); border-color: transparent; }
 
     /* Reveal */
     .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -550,6 +571,35 @@
         <div class="pain-num">04</div>
         <h3>Cinco canais, nenhum centralizado</h3>
         <p>Email, formulário, WhatsApp, telefone e redes sociais, cada um no seu canto. Os pedidos perdem-se, o follow-up esquece-se e ninguém sabe ao certo o que está no pipeline.</p>
+      </div>
+    </div>
+
+    <div class="cta-row rv">
+      <a href="#formulario" class="btn">Quero perceber onde estou a perder leads <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RESULTADOS / TESTEMUNHOS -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Os primeiros casos estão a ser escritos <span class="g">agora.</span></h2>
+      <p class="body">Preferimos mostrar resultados reais a inventar números. Os testemunhos dos clientes atuais entram aqui assim que os sistemas completarem o primeiro ciclo de medição.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:70%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Climatização · Algarve</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:55%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Home staging</small></div></div>
+      </div>
+      <div class="testi rv">
+        <div><div class="q">“</div><div class="skel"><i></i><i></i><i style="width:80%"></i></div></div>
+        <div class="testi-who"><div class="av"></div><div><span class="soon">Em breve</span><small>Construção e remodelação</small></div></div>
       </div>
     </div>
 
