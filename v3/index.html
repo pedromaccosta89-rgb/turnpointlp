@@ -306,6 +306,15 @@
     .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); font-weight: 400; }
     .consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--green); }
     form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .fsteps { display: flex; gap: 22px; margin-bottom: 26px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .fsteps span { display: flex; align-items: center; gap: 9px; }
+    .fsteps b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--paper-2); color: var(--muted); }
+    .fsteps .on { color: var(--ink); }
+    .fsteps .on b { background: var(--green); color: #fff; }
+    .fstep[hidden] { display: none; }
+    .fstep .fgrid + .btn { margin-top: 22px; }
+    .fback { display: block; margin: 16px auto 0; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .fback:hover { color: var(--ink); }
     .form-msg { margin-top: 14px; font-size: 14px; color: var(--coral); display: none; }
     @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } }
     @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } form { padding: 28px 22px; } }
@@ -766,37 +775,68 @@
     </div>
 
     <form id="leadForm" class="rv" novalidate>
-      <div class="fgrid">
-        <div><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="name" required></div>
-        <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
-        <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
-        <div>
-          <label for="setor">Setor *</label>
-          <select id="setor" name="setor" required>
-            <option value="">Selecionar</option>
-            <option>HVAC e climatização</option>
-            <option>Energia solar</option>
-            <option>Construção e remodelação</option>
-            <option>Home staging</option>
-            <option>Imobiliário</option>
-            <option>Outro</option>
-          </select>
+      <div class="fsteps"><span class="on" id="fs1"><b>1</b>A sua empresa</span><span id="fs2"><b>2</b>A sua situação</span></div>
+      <div class="fstep" id="step1">
+        <div class="fgrid">
+          <div><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div><label for="empresa">Empresa *</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
+          <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
         </div>
-        <div>
-          <label for="volume">Contactos por mês *</label>
-          <select id="volume" name="volume" required>
-            <option value="">Selecionar</option>
-            <option>Menos de 20</option>
-            <option>20 a 50</option>
-            <option>50 a 100</option>
-            <option>Mais de 100</option>
-          </select>
-        </div>
-        <div class="full"><label for="mensagem">Qual é hoje o maior problema com os seus pedidos?</label><textarea id="mensagem" name="mensagem" placeholder="Ex.: demoramos a responder, recebemos muitos pedidos sem interesse..."></textarea></div>
-        <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> Aceito que a TurnPoint use estes dados para me contactar sobre este pedido.</label></div>
+        <button type="button" class="btn btn-green" id="nextBtn">Continuar <span class="arrow">→</span></button>
       </div>
-      <button type="submit" class="btn btn-green">Quero o meu diagnóstico gratuito <span class="arrow">→</span></button>
+      <div class="fstep" id="step2" hidden>
+        <div class="fgrid">
+          <div>
+            <label for="servico">Tipo de serviço *</label>
+            <select id="servico" name="servico" required>
+              <option value="">Selecionar</option>
+              <option>AVAC e climatização</option>
+              <option>Manutenção e limpeza</option>
+              <option>Imobiliário</option>
+              <option>Clínicas e saúde</option>
+              <option>Spa e bem-estar</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div>
+            <label for="colaboradores">Quantos colaboradores tem? *</label>
+            <select id="colaboradores" name="colaboradores" required>
+              <option value="">Selecionar</option>
+              <option>Só eu</option>
+              <option>2 a 5</option>
+              <option>6 a 10</option>
+              <option>Mais de 10</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="desafio">Qual o maior desafio neste momento? *</label>
+            <select id="desafio" name="desafio" required>
+              <option value="">Selecionar</option>
+              <option>Poucos pedidos</option>
+              <option>Pedidos sem interesse</option>
+              <option>Demoro a responder</option>
+              <option>Não sei de onde vêm os clientes</option>
+              <option>Dependo de recomendações</option>
+              <option>Organizar e automatizar processos</option>
+              <option>Ainda não sei, preciso de um diagnóstico</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="atende">Quem atende os pedidos? *</label>
+            <select id="atende" name="atende" required>
+              <option value="">Selecionar</option>
+              <option>Eu</option>
+              <option>Uma pessoa dedicada</option>
+              <option>Equipa comercial</option>
+              <option>Ninguém em específico</option>
+            </select>
+          </div>
+          <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> Aceito que a TurnPoint use estes dados para me contactar sobre este pedido.</label></div>
+        </div>
+        <button type="submit" class="btn btn-green">Quero o meu diagnóstico gratuito <span class="arrow">→</span></button>
+        <button type="button" class="fback" id="backBtn">← Voltar</button>
+      </div>
       <p class="form-msg" id="formMsg">Preencha os campos obrigatórios, por favor.</p>
     </form>
   </div>
@@ -890,15 +930,33 @@
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
   });
 
-  // Formulário
-  document.getElementById('leadForm').addEventListener('submit', async function (ev) {
+  // Formulário em duas partes
+  const lf = document.getElementById('leadForm');
+  const st1 = document.getElementById('step1'), st2 = document.getElementById('step2');
+  const fmsg = document.getElementById('formMsg');
+  function goStep(n) {
+    st1.hidden = n !== 1; st2.hidden = n !== 2;
+    document.getElementById('fs1').classList.toggle('on', n === 1);
+    document.getElementById('fs2').classList.toggle('on', n === 2);
+    fmsg.style.display = 'none';
+  }
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    const fields = st1.querySelectorAll('input');
+    for (const f of fields) { if (!f.checkValidity()) { fmsg.style.display = 'block'; f.reportValidity(); return; } }
+    const d = Object.fromEntries(new FormData(lf));
+    d.etapa = '1'; d.origem = 'lp-v3'; d.pagina = location.href;
+    try { if (WEBHOOK_URL) fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: true }); } catch (e) {}
+    goStep(2);
+  });
+  document.getElementById('backBtn').addEventListener('click', function () { goStep(1); });
+  lf.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     const msg = document.getElementById('formMsg');
     if (!this.checkValidity()) { msg.style.display = 'block'; this.reportValidity(); return; }
     msg.style.display = 'none';
-    const btn = this.querySelector('button'); btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
+    const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
     const data = Object.fromEntries(new FormData(this));
-    data.origem = 'lp-v2'; data.pagina = location.href;
+    data.etapa = '2'; data.origem = 'lp-v3'; data.pagina = location.href;
     try {
       if (WEBHOOK_URL) await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     } catch (e) { /* segue para a página de obrigado na mesma */ }
