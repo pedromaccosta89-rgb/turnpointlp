@@ -541,7 +541,7 @@
     }
 
     /* Faixas */
-    .bands { background: url(assets/grain.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, var(--deep) 50%); position: relative; height: 230px; overflow: hidden; margin: -10px 0; z-index: 2; pointer-events: none; }
+    .bands { background: url(assets/grain.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, transparent 50%), url(assets/grain-escuro.png) 0 0 / 160px 160px, linear-gradient(var(--paper) 50%, var(--deep) 50%); position: relative; height: 230px; overflow: hidden; margin: -10px 0; z-index: 2; pointer-events: none; }
     .band { position: absolute; left: -5%; width: 110%; top: 50%; overflow: hidden; white-space: nowrap; padding: 22px 0; }
     .band.a { background: var(--green); color: #fff; transform: translateY(-50%) rotate(-3deg); z-index: 2; box-shadow: 0 20px 40px -20px rgba(28,124,84,.6); }
     .band.b { background: var(--sage); color: var(--green); transform: translateY(-50%) rotate(3deg); }
@@ -647,7 +647,7 @@
     /* Gradientes subtis */
     main > section:not(.alt):not(.final):not(.tint) { background-image: radial-gradient(ellipse 70% 60% at 0% 0%, rgba(28,124,84,.05), transparent 70%), radial-gradient(ellipse 60% 50% at 100% 100%, rgba(229,87,61,.035), transparent 70%); }
     .tint { background-image: url(assets/grain.png), radial-gradient(ellipse 70% 60% at 100% 0%, rgba(255,255,255,.6), transparent 70%), linear-gradient(180deg, var(--paper-2), #E9E6DC); background-size: 160px 160px, auto, auto; }
-    .alt, .final { background-image: url(assets/grain.png), radial-gradient(ellipse 70% 60% at 100% 0%, rgba(143,211,176,.08), transparent 70%), linear-gradient(180deg, #615E5A 0%, #524F4B 100%); background-size: 160px 160px, auto, auto; }
+    .alt, .final { background-image: url(assets/grain-escuro.png), radial-gradient(ellipse 70% 60% at 100% 0%, rgba(143,211,176,.08), transparent 70%), linear-gradient(180deg, #615E5A 0%, #524F4B 100%); background-size: 160px 160px, auto, auto; }
   </style>
 </head>
 <body>
