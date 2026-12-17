@@ -2,6 +2,7 @@
 
 Branch: `claude/festive-noether-gqqfy4` · Pasta da página: `v3/`
 O que falta fazer está em `PENDENTES.md`.
+Página do projeto no Notion: https://app.notion.com/p/439023e85c1d8157985cee8a18518ab4
 
 ## Sessão de 16-17 dezembro 2026
 
