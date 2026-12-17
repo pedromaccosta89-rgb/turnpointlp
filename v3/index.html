@@ -286,12 +286,7 @@
     @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 32px; } }
 
     /* Formulário */
-    .form-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
-    .gets { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
-    .gets li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-    .gets b { width: 40px; height: 40px; border-radius: 50%; background: var(--green-tint); color: var(--green); display: grid; place-items: center; font-size: 14px; }
-    .contact-line { margin-top: 36px; font-size: 15px; color: var(--muted); }
-    .contact-line a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--green); }
+    .form-wrap { max-width: 720px; }
     form { background: #fff; border-radius: 22px; padding: 40px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.15); }
     .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .full { grid-column: 1 / -1; }
@@ -316,7 +311,6 @@
     .fback { display: block; margin: 16px auto 0; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .fback:hover { color: var(--ink); }
     .form-msg { margin-top: 14px; font-size: 14px; color: var(--coral); display: none; }
-    @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } }
     @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } form { padding: 28px 22px; } }
 
     /* Footer */
@@ -469,10 +463,7 @@
     .alt .btn:not(.btn-green):hover, .final .btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
     .alt .step, .alt form { color: var(--ink); }
     .alt .services, .alt .services div { border-color: rgba(255,255,255,.14); }
-    .alt .services span, .alt .gets b { color: var(--mint); }
-    .alt .gets b { background: rgba(143,211,176,.14); }
-    .alt .contact-line { color: var(--on-deep-2); }
-    .alt .contact-line a { color: var(--on-deep); border-color: var(--mint); }
+    .alt .services span { color: var(--mint); }
     .final .cta-note { color: rgba(244,243,238,.6); }
     .final h2 { font-size: clamp(34px, 4.6vw, 62px); max-width: 20ch; }
     .final .sub { max-width: 46ch; }
@@ -780,17 +771,6 @@
 <!-- 10. FORMULÁRIO -->
 <section class="alt" id="formulario">
   <div class="wrap form-wrap">
-    <div class="rv">
-      <h2>Peça o seu diagnóstico <span class="g">gratuito.</span></h2>
-      <p class="body" style="margin-top:20px">30 minutos, sem compromisso. Se ainda não precisar de nós, dizemos-lhe.</p>
-      <ul class="gets">
-        <li><b>01</b><span>Onde está a perder pedidos hoje</span></li>
-        <li><b>02</b><span>As 3 mudanças com mais impacto</span></li>
-        <li><b>03</b><span>Um plano à medida do seu negócio</span></li>
-      </ul>
-      <p class="contact-line">Prefere falar já? <a id="wa-link" href="#">Envie mensagem no WhatsApp</a></p>
-    </div>
-
     <form id="leadForm" class="rv" novalidate>
       <div class="fsteps"><span class="on" id="fs1"><b>1</b>A sua empresa</span><span id="fs2"><b>2</b>A sua situação</span></div>
       <div class="fstep" id="step1">
@@ -893,7 +873,6 @@
     const e = document.getElementById('f-email'), p = document.getElementById('f-phone');
     e.textContent = email; e.href = 'mai' + 'lto:' + email;
     p.textContent = '+351 ' + phone.slice(0,3) + ' ' + phone.slice(3,6) + ' ' + phone.slice(6); p.href = 'tel:+351' + phone;
-    document.getElementById('wa-link').href = 'https://wa.me/351' + phone;
     document.getElementById('yr').textContent = new Date().getFullYear();
     [['s-ig','instagram'],['s-fb','facebook'],['s-in','linkedin']].forEach(function (x) { const a = document.getElementById(x[0]); if (SOCIAL[x[1]]) { a.href = SOCIAL[x[1]]; a.target = '_blank'; a.rel = 'noopener'; } });
   })();
