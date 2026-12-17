@@ -458,6 +458,12 @@
     #sistema h2 .g { color: var(--coral); }
     .alt .pain-num { color: var(--green); }
     #sobre h2 { font-size: clamp(26px, 3.4vw, 49px); }
+    #sobre { position: relative; overflow: hidden; }
+    #sobre .about { display: block; position: relative; z-index: 1; }
+    #sobre .about > div:last-child { max-width: 720px; }
+    #sobre .about-visual { position: absolute; z-index: 0; top: 0; bottom: 0; margin: auto 0; right: -120px; left: auto; height: min(620px, 100%); width: auto; max-width: none; aspect-ratio: 1; opacity: .07 !important; transform: none !important; pointer-events: none; }
+    #sobre .about-visual .spin { display: none; }
+    @media (max-width: 900px) { #sobre .about-visual { right: -160px; height: min(440px, 100%); } }
     .alt .pain-grid, .alt .pain, .alt .pain:nth-child(even) { border-color: rgba(255,255,255,.14); }
     .alt .btn:not(.btn-green), .final .btn { background: var(--on-deep); color: var(--ink); border-color: var(--on-deep); }
     .alt .btn:not(.btn-green):hover, .final .btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
