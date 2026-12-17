@@ -287,7 +287,8 @@
 
     /* Formulário */
     .form-wrap { max-width: 720px; }
-    .form-title { margin-bottom: 36px; }
+    .form-title { font-size: clamp(28px, 3.2vw, 40px); color: var(--ink); margin-bottom: 10px; }
+    .form-lead { font-size: 16px; color: var(--muted); margin-bottom: 30px; }
     form { background: #fff; border-radius: 22px; padding: 40px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.15); }
     .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .full { grid-column: 1 / -1; }
@@ -449,6 +450,7 @@
     .alt .g, .final .g { color: var(--mint); }
     #sobre h2 .g { color: var(--coral); }
     #sistema h2 .g { color: var(--coral); }
+    #formulario .form-title .g { color: var(--green); }
     .alt .pain-num { color: var(--green); }
     #sobre h2 { font-size: clamp(26px, 3.4vw, 49px); }
     #sobre { position: relative; overflow: hidden; }
@@ -774,8 +776,9 @@
 <!-- 10. FORMULÁRIO -->
 <section class="alt" id="formulario">
   <div class="wrap form-wrap">
-    <h2 class="rv form-title">Peça a sua sessão <span class="g">gratuita.</span></h2>
     <form id="leadForm" class="rv" novalidate>
+      <h2 class="form-title">Peça a sua sessão <span class="g">gratuita.</span></h2>
+      <p class="form-lead">Leva menos de dois minutos. Depois entramos em contacto para marcar a conversa.</p>
       <div class="fsteps"><span class="on" id="fs1"><b>1</b>A sua empresa</span><span id="fs2"><b>2</b>A sua situação</span></div>
       <div class="fstep" id="step1">
         <div class="fgrid">
