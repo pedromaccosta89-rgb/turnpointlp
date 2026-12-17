@@ -30,3 +30,12 @@ Lista guardada a 17/12/2026 para tratar mais tarde.
   - NIF.
 - CTA final: confirmar que a "lista do que melhorar" é entregue no fim da sessão.
 - Link do WhatsApp: saiu com a coluna do formulário. Decidir se volta à página, e onde.
+
+## SEO e AEO (feito a 17/12: meta, canonical, Open Graph, schema JSON-LD, `llms.txt`, `robots.txt`, `sitemap.xml`)
+
+- **Domínio:** está tudo apontado para `https://www.turnpoint.pt/` (canonical, schema, sitemap, `llms.txt`). Se a LP ficar noutro endereço, trocar em todos.
+- **Imagem de partilha:** criar uma `og:image` de 1200×630 e passar o `twitter:card` a `summary_large_image`.
+- **Redes sociais:** quando houver URLs, acrescentar `sameAs` ao schema.
+- **Depois de publicar:** submeter o sitemap no Google Search Console e no Bing Webmaster Tools (o ChatGPT e o Copilot usam o índice do Bing).
+- **Perfil da empresa no Google:** criar ou rever o Google Business Profile de Lagos, com a mesma descrição da página.
+- **obrigado/:** quando for refeita, levar `noindex`.

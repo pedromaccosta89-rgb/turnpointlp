@@ -28,6 +28,10 @@ Página do projeto no Notion: https://app.notion.com/p/439023e85c1d8157985cee8a1
 - Nova página `v3/privacidade/` (Política de Privacidade, 9 secções, conservação de 24 meses).
 - Gradientes subtis em todos os fundos, mantendo o grão.
 
+### SEO e AEO (17/12)
+- Meta description, canonical, Open Graph e dados estruturados (empresa, site e FAQ) em `v3/index.html`
+- `v3/llms.txt` (resumo para assistentes de IA), `v3/robots.txt` e `v3/sitemap.xml`
+
 ### Revisões feitas
 - Revisão de código e de segurança: as conclusões estão em `PENDENTES.md`. Nada foi corrigido ainda, por decisão do Pedro.
 
