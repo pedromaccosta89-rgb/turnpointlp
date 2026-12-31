@@ -86,10 +86,18 @@ A resposta exata de cada pergunta fica também na `Description` do negócio. Ass
 2. **Empresa: criar ou atualizar.** `POST /v2/Accounts/upsert`, chave `Account_Name`. Grava Fonte da Lead (Anúncios se houver gclid/fbclid ou utm_medium com cpc/paid, senão Formulário Web) e Lead Rating (Morno no passo 1, Quente no passo 2).
 3. **Contacto: criar ou atualizar.** `POST /v2/Contacts/upsert`, chave `Email`. Nome partido em First/Last, Mobile, ligado à empresa.
 4. **Router**
-   - **Passo 1** (`etapa` = 1): procura um negócio do contacto em Novas Oportunidades. Se não houver, cria `{{empresa}} · Diagnóstico` (Jornada de vendas, Novas Oportunidades, fecho a 14 dias, Campanha, tag `LP incompleto`).
+   - **Passo 1** (`etapa` = 1): lê os negócios do contacto (`GET /v2/Contacts/{id}/Pipelines`) e procura um em Novas Oportunidades. Se não houver, cria `{{empresa}} · Diagnóstico` (Jornada de vendas, Novas Oportunidades, fecho a 14 dias, Campanha, tag `LP incompleto`).
    - **Passo 2** (`etapa` = 2): atualiza a empresa (Company Type, Dimensão) e procura o negócio aberto.
      - Se existir: completa-o (Desafio, Quem Atende, Description com todas as respostas), cria a tarefa "Ligar para marcar o diagnóstico" (hoje, prioridade alta) e tira a tag.
      - Se não existir: cria o negócio já completo e a tarefa.
+
+**O que o teste de 31/12 mostrou (ficou corrigido no cenário)**
+- Criar negócio exige `Pipeline: {id: 1051868000000032043}` (layout "Sales Pipeline"), `Sub_Pipeline` = `Jornada de vendas` e `Stage` = `Novas Oportunidades`: os nomes como aparecem no ecrã, não os valores internos.
+- A pesquisa `/Pipelines/search` por contacto não encontra negócios acabados de criar. Por isso o cenário lê a lista de negócios do contacto e escolhe o de Novas Oportunidades com `first(map(...; "id"; "Stage"; "Novas Oportunidades"))`.
+- Tarefa ligada ao negócio: `What_Id` + `$se_module` = `Deals`.
+- Tirar a tag: corpo JSON `{"tags":[{"name":"LP incompleto"}],"ids":[...]}`.
+- Upsert do contacto com o mesmo email atualiza e não duplica.
+- Registos de teste criados no Bigin (para apagar): empresa "Teste TurnPoint LP", contacto "Teste TurnPoint" (teste-lp@turnpoint.pt), negócio "Teste TurnPoint LP · Diagnóstico" e a tarefa ligada.
 
 **Proteção do JSON:** o `lead.mjs` troca `"` por `”` e `\` por `/` nos campos de texto, para um nome com aspas não partir o pedido ao Bigin.
 
