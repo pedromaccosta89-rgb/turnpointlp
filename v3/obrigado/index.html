@@ -8,24 +8,95 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <style>
     @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../assets/fonts/inter-tight-latin.woff2) format('woff2'); }
+    :root { --green:#1C7C54; --ink:#1F2B26; --ink-2:#4A5550; --muted:#7A847F; --line:#E2E0D8; --paper:#FBFAF6; --paper-2:#F1EFE8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; display: grid; place-items: center; padding: 32px 22px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; color: #F4F3EE;
-      background: url(../assets/grain-escuro.png) 0 0 / 160px 160px, radial-gradient(ellipse 70% 60% at 100% 0%, rgba(143,211,176,.08), transparent 70%), linear-gradient(180deg, #25322C 0%, #1A2520 100%); background-color: #1F2B26; }
-    main { max-width: 560px; }
-    img { height: 34px; width: auto; margin-bottom: 44px; }
-    h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
-    h1 span { color: #1C7C54; }
-    p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: rgba(244,243,238,.72); }
-    a.btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 17px 28px; border-radius: 999px; background: #F4F3EE; color: #1F2B26; font-weight: 700; font-size: 16px; text-decoration: none; }
-    a.btn:hover { background: #fff; }
+    body { min-height: 100vh; display: flex; flex-direction: column; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper) url(../assets/grain.png); background-size: 160px 160px; -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--green); }
+    .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    header img { height: 30px; width: auto; display: block; }
+    main { flex: 1; padding: 88px 0 96px; }
+    h1 { font-size: clamp(40px, 6.5vw, 64px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+    h1 span { color: var(--green); }
+    .lead { margin-top: 20px; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--ink-2); }
+    .kicker { margin-top: 64px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .steps { list-style: none; margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px 26px; }
+    .step-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-size: 15px; font-weight: 800; }
+    .step h2 { margin-top: 20px; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; font-weight: 700; }
+    .step p { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+    .contact { margin-top: 48px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+    .contact a { font-weight: 600; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 36px; padding: 17px 28px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; transition: background .2s; }
+    .btn:hover { background: var(--green); color: #fff; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .social { display: flex; gap: 16px; }
+    .social a { color: var(--ink-2); display: inline-flex; }
+    .social a:hover { color: var(--green); }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } main { padding: 56px 0 72px; } .kicker { margin-top: 48px; } }
   </style>
 </head>
 <body>
-  <main>
-    <img src="../assets/logo-branco.svg" alt="TurnPoint">
+<header>
+  <div class="wrap">
+    <a href="../" aria-label="TurnPoint"><img src="../assets/logo-cor-grafite.svg" alt="TurnPoint"></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
     <h1>Pedido <span>recebido.</span></h1>
-    <p>Obrigado. Vamos entrar em contacto consigo para marcar a conversa de 30 minutos.</p>
+    <p class="lead">Obrigado. Vamos entrar em contacto consigo para marcar a conversa de 30 minutos.</p>
+
+    <p class="kicker">O que acontece a seguir</p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">1</span>
+        <h2>Ligamos para si</h2>
+        <p>Usamos o telemóvel que deixou no formulário para combinar o dia e a hora.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">2</span>
+        <h2>Conversa de 30 minutos</h2>
+        <p>Ouvimos como o seu negócio recebe e trata os pedidos e onde se perdem pelo caminho.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">3</span>
+        <h2>Fica com a lista</h2>
+        <p>O que melhorar primeiro, por ordem de prioridade. É sua, mesmo que não trabalhemos juntos.</p>
+      </li>
+    </ol>
+
+    <p class="contact">Se preferir adiantar, ligue para <a id="c-phone" href="#"></a> ou escreva para <a id="c-email" href="#"></a>.</p>
+
     <a class="btn" href="../">Voltar à página inicial <span aria-hidden="true">→</span></a>
-  </main>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> TurnPoint · Lagos, Algarve</span>
+    <span class="social">
+      <a href="https://www.instagram.com/pedro.costagt/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/pedrocostagt" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
+      <a href="https://www.linkedin.com/in/pedrocostagt/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5.2 9.3h3.1V19H5.2V9.3zM6.7 4.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.3 9.3h3v1.3c.4-.8 1.4-1.6 3-1.6 3.1 0 3.7 2 3.7 4.7V19h-3.1v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3.1V9.3z"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Contactos obfuscados, como na página inicial.
+  (function () {
+    const u = ['geral', 'turnpoint', 'pt'];
+    const email = u[0] + '@' + u[1] + '.' + u[2];
+    const phone = [9,6,6,2,8,5,3,7,3].join('');
+    const e = document.getElementById('c-email'), p = document.getElementById('c-phone');
+    e.textContent = email; e.href = 'mai' + 'lto:' + email;
+    p.textContent = '+351 ' + phone.slice(0,3) + ' ' + phone.slice(3,6) + ' ' + phone.slice(6); p.href = 'tel:+351' + phone;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
 </body>
 </html>
