@@ -94,6 +94,7 @@ A resposta exata de cada pergunta fica também na `Description` do negócio. Ass
 **O que o teste de 31/12 mostrou (ficou corrigido no cenário)**
 - Criar negócio exige `Pipeline: {id: 1051868000000032043}` (layout "Sales Pipeline"), `Sub_Pipeline` = `Jornada de vendas` e `Stage` = `Novas Oportunidades`: os nomes como aparecem no ecrã, não os valores internos.
 - A pesquisa `/Pipelines/search` por contacto não encontra negócios acabados de criar. Por isso o cenário lê a lista de negócios do contacto e escolhe o de Novas Oportunidades com `first(map(...; "id"; "Stage"; "Novas Oportunidades"))`.
+- Scoring (31/12): o módulo 15 calcula a pontuação de 0 a 100 (passo 2 = 30, passo 1 = 10; serviço até 20; colaboradores até 20; desafio até 15; quem atende até 10; email de empresa 5). O módulo 16 converte-a em Quente (70 ou mais), Morno (40 a 69) ou Frio. O número vai para o campo `Scoring` do negócio, a temperatura vai para o `lead_rating` da empresa e para uma tag do negócio. A tarefa só fica com prioridade alta se o lead for Quente. No passo 2, o módulo 14 tira "LP incompleto" e qualquer tag de temperatura antiga e o módulo 17 põe a nova. As cores das tags definem-se à mão no Bigin, porque a ligação do Make não tem permissão para mexer nas definições das tags.
 - Lead Source do negócio = `Landing Page` (opção criada no Bigin a 31/12), nos dois módulos que criam negócios e no que completa o negócio no passo 2.
 - Tarefa ligada ao negócio: `What_Id` + `$se_module` = `Deals`.
 - Tirar a tag: corpo JSON `{"tags":[{"name":"LP incompleto"}],"ids":[...]}`.
