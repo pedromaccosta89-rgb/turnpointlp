@@ -23,21 +23,34 @@ O intermediário do Netlify envia um JSON por etapa:
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`, `fbclid`, `referrer` | 1 e 2 | só vêm se existirem |
 | `pagina`, `origem` (`lp-v3`), `recebido_em` | 1 e 2 | |
 
-## Campos a criar no Bigin (recomendado)
+## Campos: o que já existe e o que falta
 
-No módulo **Pipelines**, para conseguires filtrar e medir de onde vêm os negócios:
+Verificado nos três módulos (negócios, empresas e contactos) a 31/12/2026.
+
+**Já existem e vão ser reaproveitados** (todos nas Empresas):
+
+| Resposta do formulário | Campo existente | Mapeamento |
+|---|---|---|
+| Origem do lead | **Fonte da Lead** (lista) | `Anúncios` se vier `gclid`, `fbclid` ou `utm_medium` pago; senão `Formulário Web` |
+| Serviço | **Company Type** (lista) | AVAC e climatização → `Avac`; Manutenção e limpeza → `Limpeza de propriedades`; as outras 4 opções ainda não existem na lista |
+| Colaboradores | **Dimensão** (lista) | Só eu, 2 a 5, 6 a 10 → `1-10 funcionários`; Mais de 10 → `10-30 funcionários` |
+| Temperatura | **Lead Rating** (Frio/Morno/Quente) | opcional: `Morno` na etapa 1, `Quente` na etapa 2 |
+
+Nos contactos só existe um campo personalizado (LinkedIn Profile), e nenhum se sobrepõe.
+
+**Falta criar** (no módulo Pipelines, nos negócios):
 
 | Campo | Tipo | Valores |
 |---|---|---|
-| Origem do lead | Lista | Landing page · Cold email · Cold call · Redes sociais · Indicação |
-| Serviço | Lista | as 6 opções do formulário |
-| Colaboradores | Lista | Só eu · 2 a 5 · 6 a 10 · Mais de 10 |
-| Desafio | Lista | as 4 opções do formulário |
+| Desafio | Lista | Mais pedidos qualificados · Responder mais depressa aos pedidos · Organizar e automatizar processos · Ainda não sei, preciso de um diagnóstico |
 | Quem atende | Lista | Eu · Uma pessoa dedicada · Equipa comercial · Ninguém em específico |
-| Campanha | Texto | `utm_campaign` |
-| Fonte | Texto | `utm_source / utm_medium` |
+| Campanha | Texto | `utm_source / utm_medium / utm_campaign` |
 
-Se preferires não criar campos agora, tudo isto vai para a `Description` do negócio e funciona na mesma. Só não dá para filtrar.
+**Falta acrescentar** à lista Company Type: Imobiliário · Clínicas e saúde · Spa e bem-estar · Outro.
+
+**Atenção ao telefone:** o campo "Telemóvel" das Empresas só aceita 10 caracteres, e `+351966285373` tem 13. O telefone do formulário vai para o `Mobile` do contacto, que aceita 30.
+
+A resposta exata de cada pergunta fica também na `Description` do negócio. Assim, os mapeamentos aproximados (por exemplo, "Só eu" → "1-10 funcionários") não perdem informação.
 
 ## Cenário no Make
 
@@ -72,13 +85,13 @@ Se preferires não criar campos agora, tudo isto vai para a `Description` do neg
   - `Sub_Pipeline` = `Jornada de vendas`
   - `Stage` = `Novas Oportunidades`
   - `Closing_Date` = hoje + 14 dias
-  - `Origem do lead` = `Landing page`
-  - Campanha e Fonte a partir das UTMs
+  - `Campanha` a partir das UTMs
 - Adicionar a tag **`LP incompleto`**.
 
 *Se `etapa` = 2*
 - Encontrar o negócio criado na etapa 1.
-- **Update:** Serviço, Colaboradores, Desafio e Quem atende, mais um resumo na `Description`.
+- **Update do negócio:** Desafio e Quem atende, mais o resumo de todas as respostas na `Description`.
+- **Update da empresa:** Company Type, Dimensão, Fonte da Lead (e Lead Rating, se o usares).
 - Remover a tag `LP incompleto`.
 - **Create a Task:**
   - "Ligar para marcar o diagnóstico", ligada ao negócio
