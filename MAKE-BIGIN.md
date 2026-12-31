@@ -73,58 +73,30 @@ No Make, isto faz-se com um `switch()` no campo, por exemplo: `{{switch(servico;
 
 A resposta exata de cada pergunta fica também na `Description` do negócio. Assim, os mapeamentos aproximados (por exemplo, "Só eu" → "1-10 funcionários") não perdem informação.
 
-## Cenário no Make
+## Cenário no Make (criado a 31/12)
 
-**1. Webhook personalizado**
-- Ativar a autenticação por API key, com o mesmo valor que `MAKE_API_KEY` no Netlify.
-- Definir a estrutura de dados com o JSON acima.
+- Nome: **LP TurnPoint → Bigin (formulário)**, ID 10439322, na org TurnPoint (4188066, eu2), team 2032909.
+- Link: https://eu2.make.com/2032909/scenarios/10439322
+- Estado: **desligado** até ao primeiro teste.
+- Ligação ao Bigin: "Pedro's Bigin by Zoho CRM connection" (14819594).
+- Todos os passos usam o módulo **Make an API Call** do Bigin, com caminhos `/v2/...`. Assim a empresa e o contacto fazem *upsert* e não se duplicam.
 
-**2. Bigin › Search Contacts**, por `Email` = `email`.
+**Fluxo**
+1. **Webhook** "Formulário LP".
+2. **Empresa: criar ou atualizar.** `POST /v2/Accounts/upsert`, chave `Account_Name`. Grava Fonte da Lead (Anúncios se houver gclid/fbclid ou utm_medium com cpc/paid, senão Formulário Web) e Lead Rating (Morno no passo 1, Quente no passo 2).
+3. **Contacto: criar ou atualizar.** `POST /v2/Contacts/upsert`, chave `Email`. Nome partido em First/Last, Mobile, ligado à empresa.
+4. **Router**
+   - **Passo 1** (`etapa` = 1): procura um negócio do contacto em Novas Oportunidades. Se não houver, cria `{{empresa}} · Diagnóstico` (Jornada de vendas, Novas Oportunidades, fecho a 14 dias, Campanha, tag `LP incompleto`).
+   - **Passo 2** (`etapa` = 2): atualiza a empresa (Company Type, Dimensão) e procura o negócio aberto.
+     - Se existir: completa-o (Desafio, Quem Atende, Description com todas as respostas), cria a tarefa "Ligar para marcar o diagnóstico" (hoje, prioridade alta) e tira a tag.
+     - Se não existir: cria o negócio já completo e a tarefa.
 
-**3. Router**
+**Proteção do JSON:** o `lead.mjs` troca `"` por `”` e `\` por `/` nos campos de texto, para um nome com aspas não partir o pedido ao Bigin.
 
-*Rota A: contacto não existe*
-- **Search Companies** pelo nome = `empresa`. Se não existir, **Create a Company**.
-- **Create a Contact:**
-  - `First_Name` = `{{if(length(split(nome; " ")) > 1; first(split(nome; " ")); "")}}`
-  - `Last_Name` = `{{if(length(split(nome; " ")) > 1; last(split(nome; " ")); nome)}}`
-  - `Email` = `email`
-  - `Mobile` = `telefone`
-  - `Account_Name` = id da empresa
-
-*Rota B: contacto existe*
-- **Update a Contact:** só o telefone, se mudou.
-
-**4. Negócio** (depois do router)
-
-*Se `etapa` = 1*
-- Procurar um negócio aberto deste contacto em "Novas Oportunidades". Se já houver, não criar outro.
-- Se não houver, **Create a Pipeline record**:
-  - `Deal_Name` = `{{empresa}} · Diagnóstico`
-  - `Contact_Name` = id do contacto
-  - `Account_Name` = id da empresa
-  - `Sub_Pipeline` = `Jornada de vendas`
-  - `Stage` = `Novas Oportunidades`
-  - `Closing_Date` = hoje + 14 dias
-  - `Campanha` a partir das UTMs
-- Adicionar a tag **`LP incompleto`**.
-
-*Se `etapa` = 2*
-- Encontrar o negócio criado na etapa 1.
-- **Update do negócio:** Desafio e Quem atende, mais o resumo de todas as respostas na `Description`.
-- **Update da empresa:** Company Type, Dimensão, Fonte da Lead (e Lead Rating, se o usares).
-- Remover a tag `LP incompleto`.
-- **Create a Task:**
-  - "Ligar para marcar o diagnóstico", ligada ao negócio
-  - prazo: hoje
-  - prioridade alta
-
-**5. Aviso para ti**
-- Email (ou WhatsApp pela Evolution API) com nome, empresa, telefone, desafio e o link do negócio no Bigin.
-- Na etapa 1 o aviso pode ser mais curto: "lead parcial".
-
-**6. Tratamento de erros**
-- Juntar um *error handler* (Resume ou Rollback) nos módulos do Bigin e um email para ti se falhar, para nenhum lead se perder em silêncio.
+**Por fazer**
+- Webhook: ativar a autenticação por API key no Make, com o mesmo valor que `MAKE_API_KEY` no Netlify.
+- Primeiro teste com dados fictícios (passo 1 e passo 2) e confirmar no Bigin.
+- Aviso para ti (email ou WhatsApp) e tratamento de erros, se quiseres.
 
 ## Coisas a rever no Bigin
 

@@ -19,7 +19,10 @@ const MAX_BYTES = 8 * 1024;
 const json = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
-const txt = (v, max) => (typeof v === 'string' ? v.trim().replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max) : '');
+// Aspas e barras invertidas trocadas: o Make monta o JSON para o Bigin com estes valores lá dentro.
+const txt = (v, max) => (typeof v === 'string'
+  ? v.trim().replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\\/g, '/').replace(/"/g, '\u201d').slice(0, max)
+  : '');
 
 export function validar(d) {
   const etapa = d.etapa === '2' ? '2' : d.etapa === '1' ? '1' : null;
