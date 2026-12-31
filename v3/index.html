@@ -439,6 +439,8 @@
     /* Formulário */
     .form-wrap { max-width: 720px; }
     .form-title { font-size: clamp(28px, 3.2vw, 40px); color: var(--ink); margin-bottom: 10px; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    #ts:not(:empty) { margin: 6px 0 4px; }
     .form-lead { font-size: 16px; color: var(--muted); margin-bottom: 30px; }
     form { background: #fff; border-radius: 22px; padding: 40px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.15); }
     .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -939,6 +941,8 @@
           <div><label for="telefone">Telemóvel *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
           <div class="full"><label class="consent"><input type="checkbox" id="rgpd" name="rgpd" required> <span>Li e aceito a <a href="privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
         </div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="ts"></div>
         <button type="button" class="btn btn-green" id="nextBtn">Continuar <span class="arrow">→</span></button>
       </div>
       <div class="fstep" id="step2" hidden>
@@ -1018,7 +1022,6 @@
 
 <script>
   // Webhook do Make (colar aqui o URL). Se ficar vazio, o formulário só redireciona.
-  const WEBHOOK_URL = '';
   // Perfis das redes sociais (colar os URLs). Se ficarem vazios, os ícones apontam para #.
   const SOCIAL = { instagram: 'https://www.instagram.com/pedro.costagt/', facebook: 'https://www.facebook.com/pedrocostagt', linkedin: 'https://www.linkedin.com/in/pedrocostagt/' };
 
@@ -1089,36 +1092,80 @@
   });
 
   // Formulário em duas partes
+  // O envio vai para /api/lead (Netlify Function), que valida e passa ao Make. O URL do Make nunca está na página.
+  const ENDPOINT = '/api/lead';
+  const TURNSTILE_SITEKEY = ''; // chave pública do Cloudflare Turnstile (colar aqui)
   const lf = document.getElementById('leadForm');
   const st1 = document.getElementById('step1'), st2 = document.getElementById('step2');
   const fmsg = document.getElementById('formMsg');
+  const MSG_CAMPOS = fmsg.textContent;
+  const MSG_ERRO = (function () {
+    const u = ['geral', 'turnpoint', 'pt'], t = [9,6,6,2,8,5,3,7,3].join('');
+    return 'Não conseguimos enviar o pedido. Escreva para ' + u[0] + '@' + u[1] + '.' + u[2] + ' ou ligue para o +351 ' + t.slice(0,3) + ' ' + t.slice(3,6) + ' ' + t.slice(6) + '.';
+  })();
+  function aviso(texto) { fmsg.textContent = texto; fmsg.style.display = 'block'; }
   function goStep(n) {
     st1.hidden = n !== 1; st2.hidden = n !== 2;
     document.getElementById('fs1').classList.toggle('on', n === 1);
     document.getElementById('fs2').classList.toggle('on', n === 2);
     fmsg.style.display = 'none';
   }
+
+  // Origem do contacto (anúncio, campanha), lida do endereço da página
+  const ORIGEM = (function () {
+    const q = new URLSearchParams(location.search), o = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(function (k) { const v = q.get(k); if (v) o[k] = v.slice(0, 300); });
+    if (document.referrer && document.referrer.indexOf(location.origin) !== 0) o.referrer = document.referrer.slice(0, 300);
+    return o;
+  })();
+
+  // Verificação anti-spam (Cloudflare Turnstile). Só aparece se o Cloudflare tiver dúvidas.
+  let tsToken = '', tsWidget = null;
+  if (TURNSTILE_SITEKEY) {
+    window.tsReady = function () {
+      tsWidget = turnstile.render('#ts', { sitekey: TURNSTILE_SITEKEY, appearance: 'interaction-only', language: 'pt-PT',
+        callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; } });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady'; s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  function obterToken() {
+    if (!TURNSTILE_SITEKEY) return Promise.resolve('');
+    return new Promise(function (res) {
+      let n = 0; (function esp() { if (tsToken || n++ > 50) return res(tsToken); setTimeout(esp, 100); })();
+    });
+  }
+  function novoToken() { tsToken = ''; if (tsWidget !== null && window.turnstile) turnstile.reset(tsWidget); }
+
+  async function enviar(etapa, keepalive) {
+    if (!ENDPOINT) return true;
+    const d = Object.assign(Object.fromEntries(new FormData(lf)), ORIGEM);
+    delete d['cf-turnstile-response'];
+    d.etapa = etapa; d.pagina = location.origin + location.pathname; d.turnstile = await obterToken();
+    novoToken();
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: keepalive });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+
   document.getElementById('nextBtn').addEventListener('click', function () {
-    const fields = st1.querySelectorAll('input');
-    for (const f of fields) { if (!f.checkValidity()) { fmsg.style.display = 'block'; f.reportValidity(); return; } }
-    const d = Object.fromEntries(new FormData(lf));
-    d.etapa = '1'; d.origem = 'lp-v3'; d.pagina = location.href;
-    try { if (WEBHOOK_URL) fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: true }); } catch (e) {}
+    const fields = st1.querySelectorAll('input:not([name=website])');
+    for (const f of fields) { if (!f.checkValidity()) { aviso(MSG_CAMPOS); f.reportValidity(); return; } }
+    enviar('1', true); // guarda já o contacto, mesmo que a pessoa não termine
     goStep(2);
   });
   document.getElementById('backBtn').addEventListener('click', function () { goStep(1); });
   lf.addEventListener('submit', async function (ev) {
     ev.preventDefault();
-    const msg = document.getElementById('formMsg');
-    if (!this.checkValidity()) { msg.style.display = 'block'; this.reportValidity(); return; }
-    msg.style.display = 'none';
-    const btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
-    const data = Object.fromEntries(new FormData(this));
-    data.etapa = '2'; data.origem = 'lp-v3'; data.pagina = location.href;
-    try {
-      if (WEBHOOK_URL) await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    } catch (e) { /* segue para a página de obrigado na mesma */ }
-    location.href = '../obrigado/';
+    if (st2.hidden) { document.getElementById('nextBtn').click(); return; } // Enter no passo 1
+    if (!this.checkValidity()) { aviso(MSG_CAMPOS); this.reportValidity(); return; }
+    fmsg.style.display = 'none';
+    const btn = this.querySelector('button[type=submit]'), txt = btn.firstChild.textContent;
+    btn.disabled = true; btn.firstChild.textContent = 'A enviar… ';
+    if (await enviar('2', false)) { location.href = 'obrigado/'; return; }
+    btn.disabled = false; btn.firstChild.textContent = txt; aviso(MSG_ERRO);
   });
 </script>
 </body>

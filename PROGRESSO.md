@@ -32,6 +32,12 @@ Página do projeto no Notion: https://app.notion.com/p/439023e85c1d8157985cee8a1
 - Meta description, canonical, Open Graph e dados estruturados (empresa, site e FAQ) em `v3/index.html`
 - `v3/llms.txt` (resumo para assistentes de IA), `v3/robots.txt` e `v3/sitemap.xml`
 
+### Segurança do formulário (31/12)
+- Netlify Function `/api/lead` entre a página e o Make: origem, honeypot, validação, Turnstile e chave para o Make
+- `netlify.toml`: publica só a `v3`, cabeçalhos de segurança e redirecionamento sem www
+- Nova página `v3/obrigado/` (noindex); Enter no passo 1 corrigido; aviso com contactos se o envio falhar
+- Captação de UTMs, gclid e fbclid no envio
+
 ### Revisões feitas
 - Revisão de código e de segurança: as conclusões estão em `PENDENTES.md`. Nada foi corrigido ainda, por decisão do Pedro.
 
