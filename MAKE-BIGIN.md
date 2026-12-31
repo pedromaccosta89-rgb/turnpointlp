@@ -94,6 +94,7 @@ A resposta exata de cada pergunta fica também na `Description` do negócio. Ass
 **O que o teste de 31/12 mostrou (ficou corrigido no cenário)**
 - Criar negócio exige `Pipeline: {id: 1051868000000032043}` (layout "Sales Pipeline"), `Sub_Pipeline` = `Jornada de vendas` e `Stage` = `Novas Oportunidades`: os nomes como aparecem no ecrã, não os valores internos.
 - A pesquisa `/Pipelines/search` por contacto não encontra negócios acabados de criar. Por isso o cenário lê a lista de negócios do contacto e escolhe o de Novas Oportunidades com `first(map(...; "id"; "Stage"; "Novas Oportunidades"))`.
+- Lead Source do negócio = `Landing Page` (opção criada no Bigin a 31/12), nos dois módulos que criam negócios e no que completa o negócio no passo 2.
 - Tarefa ligada ao negócio: `What_Id` + `$se_module` = `Deals`.
 - Tirar a tag: corpo JSON `{"tags":[{"name":"LP incompleto"}],"ids":[...]}`.
 - Upsert do contacto com o mesmo email atualiza e não duplica.
