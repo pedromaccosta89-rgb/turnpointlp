@@ -2,7 +2,9 @@
 
 Lista guardada a 17/12/2026 para tratar mais tarde.
 
-## Configurar no Netlify (antes de ir para o ar)
+## Configurar no Netlify
+- Cenário Make → Bigin: seguir `MAKE-BIGIN.md` (campos a criar no Bigin, módulos do cenário, fases "Lost"/"Negative" mal classificadas).
+ (antes de ir para o ar)
 
 O intermediário já está feito: a página envia para `/api/lead` (`netlify/functions/lead.mjs`), que valida e passa ao Make. O URL do Make nunca aparece na página. O `netlify.toml` publica só a pasta `v3`, põe os cabeçalhos de segurança e redireciona `turnpoint.pt` para `www.turnpoint.pt`.
 
