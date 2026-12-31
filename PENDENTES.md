@@ -23,7 +23,6 @@ Lista guardada a 17/12/2026 para tratar mais tarde.
 ## Dados em falta
 
 - `WEBHOOK_URL` do Make.
-- URLs do Instagram, Facebook e LinkedIn, no objeto `SOCIAL`.
 - Política de Privacidade:
   - confirmar o prazo de 24 meses;
   - nomear ou não as ferramentas (Make, CRM);
@@ -35,7 +34,6 @@ Lista guardada a 17/12/2026 para tratar mais tarde.
 
 - **Domínio:** confirmado `https://www.turnpoint.pt/` (17/12). A LP fica na raiz do domínio; a versão `turnpoint.pt` sem www deve redirecionar (301) para a versão com www.
 - **Imagem de partilha:** criar uma `og:image` de 1200×630 e passar o `twitter:card` a `summary_large_image`.
-- **Redes sociais:** quando houver URLs, acrescentar `sameAs` ao schema.
 - **Depois de publicar:** submeter o sitemap no Google Search Console e no Bing Webmaster Tools (o ChatGPT e o Copilot usam o índice do Bing).
 - **Perfil da empresa no Google:** criar ou rever o Google Business Profile de Lagos, com a mesma descrição da página.
 - **obrigado/:** quando for refeita, levar `noindex`.
