@@ -32,7 +32,7 @@ Verificado nos três módulos (negócios, empresas e contactos) a 31/12/2026.
 | Resposta do formulário | Campo existente | Mapeamento |
 |---|---|---|
 | Origem do lead | **Fonte da Lead** (lista) | `Anúncios` se vier `gclid`, `fbclid` ou `utm_medium` pago; senão `Formulário Web` |
-| Serviço | **Company Type** (lista) | AVAC e climatização → `Avac`; Manutenção e limpeza → `Limpeza de propriedades`; as outras 4 opções ainda não existem na lista |
+| Serviço | **Company Type** (lista) | ver a tabela de valores na API mais abaixo |
 | Colaboradores | **Dimensão** (lista) | Só eu, 2 a 5, 6 a 10 → `1-10 funcionários`; Mais de 10 → `10-30 funcionários` |
 | Temperatura | **Lead Rating** (Frio/Morno/Quente) | opcional: `Morno` na etapa 1, `Quente` na etapa 2 |
 
@@ -46,7 +46,28 @@ Nos contactos só existe um campo personalizado (LinkedIn Profile), e nenhum se 
 | Quem atende | Lista | Eu · Uma pessoa dedicada · Equipa comercial · Ninguém em específico |
 | Campanha | Texto | `utm_source / utm_medium / utm_campaign` |
 
-**Falta acrescentar** à lista Company Type: Imobiliário · Clínicas e saúde · Spa e bem-estar · Outro.
+As 4 opções que faltavam no Company Type foram acrescentadas a 31/12.
+
+### Valores a enviar pela API
+
+O Bigin guarda dois valores em cada opção de uma lista: o que se vê no ecrã e o valor interno. A API usa o **valor interno**, e em algumas opções antigas ele é diferente do que aparece no ecrã.
+
+**Company Type** (`Account_Type`):
+
+| Formulário (`servico`) | Valor a enviar |
+|---|---|
+| AVAC e climatização | `Partner` (aparece como "Avac") |
+| Manutenção e limpeza | `Limpeza de propriedades` |
+| Imobiliário | `Imobiliário` |
+| Clínicas e saúde | `Clínicas e saúde` |
+| Spa e bem-estar | `Spa e bem estar` (sem hífen) |
+| Outro | `Outro` |
+
+**Quem Atende** (`Quem_Atende`): "Equipa comercial" → enviar `Equipa Comercial`. O nome no ecrã foi corrigido, mas o valor interno ficou com C maiúsculo. As outras 3 opções vão tal e qual.
+
+**Desafio** (`Desafio`): as 4 opções vão tal e qual.
+
+No Make, isto faz-se com um `switch()` no campo, por exemplo: `{{switch(servico; "AVAC e climatização"; "Partner"; "Manutenção e limpeza"; "Limpeza de propriedades"; "Spa e bem-estar"; "Spa e bem estar"; servico)}}`.
 
 **Atenção ao telefone:** o campo "Telemóvel" das Empresas só aceita 10 caracteres, e `+351966285373` tem 13. O telefone do formulário vai para o `Mobile` do contacto, que aceita 30.
 
