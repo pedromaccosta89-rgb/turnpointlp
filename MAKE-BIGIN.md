@@ -38,7 +38,7 @@ Verificado nos três módulos (negócios, empresas e contactos) a 31/12/2026.
 
 Nos contactos só existe um campo personalizado (LinkedIn Profile), e nenhum se sobrepõe.
 
-**Falta criar** (no módulo Pipelines, nos negócios):
+**Criados nos negócios a 31/12** (nomes na API: `Desafio`, `Quem_Atende`, `Campanha`):
 
 | Campo | Tipo | Valores |
 |---|---|---|
